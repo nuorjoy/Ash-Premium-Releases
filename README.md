@@ -6,7 +6,7 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · AI) for Windows
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.02-amber)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.03-amber)
 
 </div>
 
@@ -16,11 +16,11 @@
 
 | الملف | الوصف |
 |---|---|
-| `ASH-Premium-Setup-0.0.02.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
-| `ASH-Premium-0.0.02-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `ASH-Premium-Setup-0.0.03.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.03-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
 | `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
 
-> **تحقق من السلامة (اختياري):** `certutil -hashfile ASH-Premium-Setup-0.0.02.exe SHA256` ثم قارن الناتج مع `SHA256SUMS.txt`.
+> **تحقق من السلامة (اختياري):** `certutil -hashfile ASH-Premium-Setup-0.0.03.exe SHA256` ثم قارن الناتج مع `SHA256SUMS.txt`.
 
 ## التثبيت
 
