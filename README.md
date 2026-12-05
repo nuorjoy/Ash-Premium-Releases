@@ -6,28 +6,39 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · AI) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-1.0.0-amber) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.04-amber) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
 ---
 
-## التحميل
+## التحميل — الإصدار 0.0.04
 
 | الملف | الوصف |
 |---|---|
-| `ASH-Premium-Setup-1.0.0.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
-| `ASH-Premium-1.0.0-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `ASH-Premium-Setup-0.0.04.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية + اتفاقية ترخيص واضحة |
+| `ASH-Premium-0.0.04-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
 | `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
+| `Ash-Premium-CodeSigning.cer` | شهادة التوقيع البرمجي العامة للناشر (Ash Premium) |
 
-> **تحقق من السلامة (اختياري):** `certutil -hashfile ASH-Premium-Setup-1.0.0.exe SHA256` ثم قارن الناتج مع `SHA256SUMS.txt`.
+> **تحقق من السلامة (اختياري):** `certutil -hashfile ASH-Premium-Setup-0.0.04.exe SHA256` ثم قارن الناتج مع `SHA256SUMS.txt`.
+>
+> **تحقق من التوقيع (اختياري):** حمّل `Ash-Premium-CodeSigning.cer` ثم: `signtool verify /pa /all ASH-Premium-Setup-0.0.04.exe` بعد تثبيت الشهادة في مخزن الجذر الموثوق (لأغراض التحقق اليدوي فقط — ويندوز يعرض الناشر تلقائياً في خصائص الملف ⇐ التوقيعات الرقمية).
 
 ## التثبيت
 
-1. حمّل المثبّت وشغّله (قد يظهر تحذير SmartScreen — اضغط «معلومات أكثر» ثم «تشغيل على أي حال»؛ الناشر: **Ash Premium**)
+1. حمّل المثبّت وشغّله — الناشر موقّع رقمياً باسم **Ash Premium** (قد يظهر تحذير SmartScreen في أول إصدار، اضغط «معلومات أكثر» ثم «تشغيل على أي حال»)
 2. اتبع خطوات المثبّت (اختيار المجلد، اختصارات سطح المكتب وقائمة ابدأ)
 3. عند أول تشغيل أدخل **البريد الإلكتروني + رقم الهاتف + كود التفعيل** المسلّمة إليك مع ترخيصك — مرة واحدة فقط
 4. يعمل التطبيق بعدها **محلياً 100% دون إنترنت**، ويتصل بالخادم مرة كل 14 يوماً للتأكد من الترخيص (بطريقة صارمة)
+
+## ما الجديد في 0.0.04؟
+
+- **إصلاح جذري لـ«التجميد بعد التثبيت»**: النافذة تظهر **فوراً** مع شاشة تحميل، وبوابة الترخيص تعمل في الخلفية — بلا انتظار على أي شيء (كان السبب: حجب إنشاء النافذة خلف فحوصات بطيئة)
+- **اتفاقية الترخيص واضحة تماماً**: نص عربي/إنجليزي احترافي أثناء التثبيت (إصلاح الرموز المشوهة)
+- **توقيع برمجي**: المثبّت والملف التنفيذي موقّعان باسم الناشر Ash Premium (SHA-256 + طابع زمني)
+- **إقلاع أسرع**: بصمة الجهاز تُحسب باستعلامات متوازية سريعة
+- **تحقق صارم كل 14 يوماً** مع نبض دوري كل 6 ساعات وسماحية أوفلاين مضبوطة من الإدارة
 
 ## ما الجديد في 1.0.0 — Professional Edition؟
 
