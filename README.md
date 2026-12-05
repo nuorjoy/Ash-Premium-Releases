@@ -4,9 +4,9 @@
 
 <div dir="ltr" align="center">
 
-**ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · AI) for Windows
+**ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · AI) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.03-amber)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-1.0.0-amber) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
@@ -16,18 +16,28 @@
 
 | الملف | الوصف |
 |---|---|
-| `ASH-Premium-Setup-0.0.03.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
-| `ASH-Premium-0.0.03-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `ASH-Premium-Setup-1.0.0.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-1.0.0-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
 | `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
 
-> **تحقق من السلامة (اختياري):** `certutil -hashfile ASH-Premium-Setup-0.0.03.exe SHA256` ثم قارن الناتج مع `SHA256SUMS.txt`.
+> **تحقق من السلامة (اختياري):** `certutil -hashfile ASH-Premium-Setup-1.0.0.exe SHA256` ثم قارن الناتج مع `SHA256SUMS.txt`.
 
 ## التثبيت
 
 1. حمّل المثبّت وشغّله (قد يظهر تحذير SmartScreen — اضغط «معلومات أكثر» ثم «تشغيل على أي حال»؛ الناشر: **Ash Premium**)
 2. اتبع خطوات المثبّت (اختيار المجلد، اختصارات سطح المكتب وقائمة ابدأ)
 3. عند أول تشغيل أدخل **البريد الإلكتروني + رقم الهاتف + كود التفعيل** المسلّمة إليك مع ترخيصك — مرة واحدة فقط
-4. يعمل التطبيق بعدها محلياً 100% دون إنترنت (فترة سماح تصل إلى 14 يوماً بين كل تحقق)
+4. يعمل التطبيق بعدها **محلياً 100% دون إنترنت**، ويتصل بالخادم مرة كل 14 يوماً للتأكد من الترخيص (بطريقة صارمة)
+
+## ما الجديد في 1.0.0 — Professional Edition؟
+
+- **إصلاح نهائي لمشكلة «الشاشة السوداء»** التي أبلغ عنها بعض المستخدمين على ويندوز:
+  - وضع آمن ذكي: إن تعثر تسريع الرسوميات (GPU) على جهازك يتحول التطبيق تلقائياً للرسم البرمجي دون أي تدخل، مع شاشة تشخيص واضحة بدل النافذة الفارغة
+  - حاجز أخطاء ومراقب إقلاع — أي مشكلة تظهر برسالة وعمل واضح
+- إعادة تطوير كاملة: **React + TypeScript + Tailwind** — 18 شاشة احترافية جديدة
+- **حفظ فوري متين** لكل عملية بيع — لا فواتير مفقودة أبداً
+- تقارير أرباح وخسائر كاملة، ورديات بفارق صندوق، جرد بفروقات، ذمم وسداد
+- لوحة تحكم إدارية جديدة كلياً للمشرفين + موقع رسمي جديد: https://ash-premium.vercel.app
 
 ## المتطلبات
 
@@ -40,6 +50,7 @@ Windows 10/11 (64-bit) · 4GB RAM · 500MB مساحة حرة
 ---
 
 ### English summary
-ASH Premium is a closed-source Windows desktop suite for retail businesses (POS, inventory, purchasing, reports, customers, on-device AI). First-run activation requires email + phone + activation code issued by the publisher. Download the installer, verify against SHA256SUMS.txt, install, activate once — then it runs fully offline. All rights reserved © 2026 Ash Premium.
+
+ASH Premium is a closed-source Windows desktop suite for retail businesses (POS, inventory, purchasing, reports, customers). Version 1.0.0 is a complete professional rewrite (Electron + React 18 + TypeScript + Tailwind CSS 4) featuring a permanent fix for the reported Windows "black screen" (GPU crash resilience with automatic safe mode, React error boundary, boot watchdog), immediate durable encrypted persistence, 18 fully rebuilt business screens, strict hwid-bound Ed25519 licensing with 14-day offline grace, and a brand-new admin panel + website (Next.js 16 + shadcn/ui + Neon PostgreSQL) at https://ash-premium.vercel.app. First-run activation requires email + phone + activation code issued by the publisher. All rights reserved © 2026 Ash Premium.
 
 </div>
