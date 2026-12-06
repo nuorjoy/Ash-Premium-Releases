@@ -6,9 +6,24 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · AI) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.05-amber) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.06-amber) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## التحميل — الإصدار 0.0.06 (2026-12-06) — ترقية بريميوم شاملة
+
+> 0.0.06 ترقية عميقة على 0.0.05: **Argon2id** لرموز الدخول + **نظام صلاحيات صارم** يُفرض في طبقة البيانات (لا يمكن للواجهة تجاوزه) + **سوبر سيرش** (Ctrl+K) عبر كل النظام + **متغيرات المنتجات** (لون/سعة) بمخزون وسعر خاص لكل متغير + **توليد SKU والباركود تلقائياً** (EAN-13 داخلي قابل للمسح) + **إيصال حراري بريميوم** بباركود حقيقي لرقم الفاتورة + **تصدير PDF** + **إشعارات/إيصالات مرفقة** بالمنصرفات (صور/PDF حتى 5MB) + **توب بار ذكي** + **مركز إعدادات** بستة تبويبات + **30 رسالة شكر دوارة** عند إغلاق الوردية + إصلاحات دقيقة (إشعارات صامتة، فروقات وردية زائفة، عروض أسعار ميتة، سلة موقوفة تضيع، شريط جانبي غير متجاوب).
+
+| الملف | الوصف |
+|---|---|
+| `ASH-Premium-Setup-0.0.06.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.06-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
+| `Ash-Premium-CodeSigning.cer` | شهادة التوقيع البرمجي العامة للناشر (Ash Premium) |
+
+> ملاحظة الترقية: تدور مفاتيح توقيع الترخيص في 0.0.06 (توثيق مزدوج — رموز 0.0.04/0.0.05 تبقى قابلة للتحقق). بعد التحديث سيعيد التطبيق التحقق تلقائياً ويتلقى رمزاً جديداً — لا حاجة لإعادة التفعيل في الظروف العادية.
 
 ---
 
