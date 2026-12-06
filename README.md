@@ -49,7 +49,24 @@
 3. عند أول تشغيل أدخل **البريد الإلكتروني + رقم الهاتف + كود التفعيل** المسلّمة إليك مع ترخيصك — مرة واحدة فقط
 4. يعمل التطبيق بعدها **محلياً 100% دون إنترنت**، ويتصل بالخادم للتأكد من الترخيص بفترة سماحية 14 يوماً (بطريقة صارمة)
 
-## ما الجديد في هذه البناءة (2026-12-06)؟
+## ما الجديد في 0.0.06 (2026-12-06)؟
+
+- **Argon2id لرموز الدخول** (WASM خالص، معايير OWASP: m=19MB · t=2 · p=1) — أقوى معيار تجزئة مفتوح، مع ترقية تلقائية لرموز PBKDF2 القديمة عند أول دخول ناجح
+- **نظام صلاحيات صارم ثلاثي الطبقات** (22 صلاحية × 3 أدوار) يُفرض في طبقة البيانات نفسها — كل عملية تتحقق صلاحيتها قبل أي كتابة والواجهة لا تستطيع التجاوز؛ دور الكاشير مُتحقَّق فعلياً بالمتصفح
+- **سوبر سيرش (Ctrl+K)**: بحث فوري عبر المنتجات (بمتغيراتها وباركوداتها) والعملاء والموردين والفواتير والمنصرفات والصفحات والإجراءات
+- **متغيرات المنتجات** (لون/سعة/حزمة): لكل متغير SKU وباركود وسعر ومخزون خاص — ومخزون المنتج = مجموع متغيراته دائماً
+- **توليد SKU والباركود تلقائياً**: ASH-XX-#### مشتق من التصنيف + EAN-13 داخلي ببادئة 200 (نطاق المتجر GS1) برقم تحقق صحيح — قابلان للتعديل بتفرد صارم
+- **بيع بالباركود**: امسح الرقم في نقاط البيع ثم Enter — يُضاف للسلة مباشرة
+- **إيصال حراري بريميوم**: ترويسة المتجر، بنود المتغيرات وخصوماتها، **باركود EAN-13 حقيقي قابل للمسح لرقم الفاتورة**، 30 رسالة شكر دوارة، وتقرير Z عند إغلاق الوردية
+- **تصدير PDF** (نقاط البيع/المبيعات/المرتجعات/تقرير الوردية) عبر حوار حفظ أصلي
+- **مرفقات المنصرفات**: صور JPG/PNG/WebP/GIF/BMP/HEIC + PDF حتى 5MB بقائمة MIME صارمة، معاينة داخلية، وتخزين خارج القاعدة المشفرة
+- **توب بار ذكي** (سحب النافذة، ساعة حية، شارة الوردية بمدتها، جرس المخزون) + **مركز إعدادات بستة تبويبات** (الوضع الفاتح افتراضياً) + شريط جانبي متجاوب
+- **مخزون ذكي** (ركود 30 يوماً، أسرع الأصناف، تقييم دفتري/بيعي) + **مخططات تقارير بريميوم** (كبار العملاء، توزيع المنصرفات، أكثر الفئات نشاطاً)
+- حقول بريميوم للإلكترونيات: الماركة، الموديل، الضمان، الحالة (جديد/مجدَّد/مستعمل)، مع تصنيفات جاهزة
+- **إصلاحات QA آلي**: إشعارات صامتة تحت StrictMode، فروقات وردية زائفة، عروض أسعار ميتة، سلال موقوفة تضيع عند التنقل، شريط جانبي غير متجاوب
+- **اختبارات**: 35/35 وحدة · typecheck نظيف · 18/18 شاشة بالمتصفح · 9 قياسات شاشة (320–1440) بلا تجاوز أفقي
+
+## ما الجديد في 0.0.05 (2026-12-06)؟
 
 - **إصلاح جذري نهائي لـ«الشاشة السوداء + بطء التشغيل»** — السبب الحقيقي وُجد ومُثبت تجريبياً: إعداد تصلّب واحد (مصهر `GrantFileProtocolExtraPrivileges`) كان يحظر تحميل سكربتات الواجهة (module scripts) من `file://`، فلا يُنفَّذ أي JavaScript نهائياً: نافذة داكنة فارغة ثم رسالة «استغرق تحميل الواجهة وقتاً أطول من المتوقع» بعد 20 ثانية. أُصلح مع الإبقاء على كامل طبقات الحماية الأخرى (asan integrity، منع RunAsNode، إلخ)
 - **بوابة جودة صارمة قبل النشر**: البناء لا يُنشر إلا إذا أثبت اختبار CI حقيقي أن الواجهة أُقلعت فعلاً على ويندوز (علامة إقلاع ملفية) — لا يكفي بقاء العملية حية كما كان سابقاً
@@ -80,6 +97,6 @@ Windows 10/11 (64-bit) · 4GB RAM · 500MB مساحة حرة
 
 ### English summary
 
-ASH Premium is a closed-source Windows desktop suite for retail businesses (POS, inventory, purchasing, reports, customers). Version 0.0.04 (rebuilt 2026-12-06) ships the definitive fix for the reported Windows "black screen / slow startup": a hardening fuse (`GrantFileProtocolExtraPrivileges`) had been blocking all Vite module scripts on `file://` pages, so no JS ever executed — an empty dark window followed by the 20-second slow-boot dialog. The fix keeps every other hardening layer (ASAR integrity, RunAsNode off, etc.) and adds a hard CI release gate that requires proof the renderer actually booted (file marker), plus a verified end-to-end flow: real activation against the production license server, fully offline operation within the 14-day grace window, and layout compatibility from 1024×700 to 2560×1440. Stack: Electron + React 18 + TypeScript + Tailwind CSS 4, strict hwid-bound Ed25519 licensing, and a brand-new admin panel + website (Next.js 16 + shadcn/ui + Neon PostgreSQL) at https://ash-premium.vercel.app. First-run activation requires email + phone + activation code issued by the publisher. All rights reserved © 2026 Ash Premium.
+ASH Premium is a closed-source Windows desktop suite for retail businesses (POS, inventory, purchasing, reports, customers). Version 0.0.06 (2026-12-06) is a deep premium upgrade: Argon2id PIN hashing (pure WASM, OWASP parameters) with a transparent PBKDF2 upgrade-on-login path; a strict 3-layer permission system (22 permissions × 3 roles) enforced in the data layer so the UI cannot bypass it; Ctrl+K SuperSearch across the entire app; product variants (color/capacity/bundle) with own SKU/barcode/price/stock and a master-equals-sum stock invariant; auto-generated editable SKUs (ASH-XX-####) and internal EAN-13 barcodes (GS1 store prefix + check digit); barcode-first selling; a premium thermal receipt with a real scannable EAN-13 barcode of the invoice number and 30 rotating thank-you messages; native PDF export (POS / sales / returns / Z-report); expense receipt attachments (images + PDF ≤ 5MB) behind a strict MIME whitelist; a smart topbar and a six-tab settings hub with light mode as default; deep inventory intelligence and premium report charts. Dual-key Ed25519 license verification keeps 0.0.04/0.0.05 tokens valid — no re-activation required. The earlier Windows "black screen / slow startup" issue was definitively root-caused and fixed in 0.0.04+ (the disabled GrantFileProtocolExtraPrivileges fuse had blocked all module scripts on file://, so no JS ever executed), and every release since passes a hard CI gate that requires proof the renderer actually booted before publishing. Stack: Electron + React 18 + TypeScript + Tailwind CSS 4, hwid-bound Ed25519 licensing, and an admin panel + website (Next.js 16 + shadcn/ui + Neon PostgreSQL) at https://ash-premium.vercel.app. First-run activation requires email + phone + activation code issued by the publisher. All rights reserved © 2026 Ash Premium.
 
 </div>
