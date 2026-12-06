@@ -12,7 +12,7 @@
 
 ---
 
-## التحميل — الإصدار 0.0.04
+## التحميل — الإصدار 0.0.04 (إعادة بناء 2026-12-06)
 
 | الملف | الوصف |
 |---|---|
@@ -27,28 +27,29 @@
 
 ## التثبيت
 
-1. حمّل المثبّت وشغّله — الناشر موقّع رقمياً باسم **Ash Premium** (قد يظهر تحذير SmartScreen في أول إصدار، اضغط «معلومات أكثر» ثم «تشغيل على أي حال»)
+1. حمّل المثبّت وشغّله — الناشر موقّع رقمياً باسم **Ash Premium** (قد يظهر تحذير SmartScreen، اضغط «معلومات أكثر» ثم «تشغيل على أي حال»)
 2. اتبع خطوات المثبّت (اختيار المجلد، اختصارات سطح المكتب وقائمة ابدأ)
 3. عند أول تشغيل أدخل **البريد الإلكتروني + رقم الهاتف + كود التفعيل** المسلّمة إليك مع ترخيصك — مرة واحدة فقط
-4. يعمل التطبيق بعدها **محلياً 100% دون إنترنت**، ويتصل بالخادم مرة كل 14 يوماً للتأكد من الترخيص (بطريقة صارمة)
+4. يعمل التطبيق بعدها **محلياً 100% دون إنترنت**، ويتصل بالخادم للتأكد من الترخيص بفترة سماحية 14 يوماً (بطريقة صارمة)
 
-## ما الجديد في 0.0.04؟
+## ما الجديد في هذه البناءة (2026-12-06)؟
 
-- **إصلاح جذري لـ«التجميد بعد التثبيت»**: النافذة تظهر **فوراً** مع شاشة تحميل، وبوابة الترخيص تعمل في الخلفية — بلا انتظار على أي شيء (كان السبب: حجب إنشاء النافذة خلف فحوصات بطيئة)
+- **إصلاح جذري نهائي لـ«الشاشة السوداء + بطء التشغيل»** — السبب الحقيقي وُجد ومُثبت تجريبياً: إعداد تصلّب واحد (مصهر `GrantFileProtocolExtraPrivileges`) كان يحظر تحميل سكربتات الواجهة (module scripts) من `file://`، فلا يُنفَّذ أي JavaScript نهائياً: نافذة داكنة فارغة ثم رسالة «استغرق تحميل الواجهة وقتاً أطول من المتوقع» بعد 20 ثانية. أُصلح مع الإبقاء على كامل طبقات الحماية الأخرى (asan integrity، منع RunAsNode، إلخ)
+- **بوابة جودة صارمة قبل النشر**: البناء لا يُنشر إلا إذا أثبت اختبار CI حقيقي أن الواجهة أُقلعت فعلاً على ويندوز (علامة إقلاع ملفية) — لا يكفي بقاء العملية حية كما كان سابقاً
+- **تحقق كامل مُوثق**: التفعيل الحقيقي ضد الخادم الإنتاجي ينجح ويربط الجهاز، الإقلاع دون إنترنت بفترة السماحية يعمل، التوافق من 1024×700 حتى 2560×1440
+- اتفاقية ترخيص عربية/إنجليزية واضحة داخل المثبّت (UTF-8 BOM)
+- توقيع برمجي باسم الناشر Ash Premium + بصمات SHA-256 منشورة
+
+## ما الجديد في 0.0.04 (2026-12-05)؟
+
+- **إصلاح «التجميد بعد التثبيت»**: النافذة تظهر فوراً مع شاشة تحميل، وبوابة الترخيص تعمل في الخلفية
 - **اتفاقية الترخيص واضحة تماماً**: نص عربي/إنجليزي احترافي أثناء التثبيت (إصلاح الرموز المشوهة)
-- **توقيع برمجي**: المثبّت والملف التنفيذي موقّعان باسم الناشر Ash Premium (SHA-256 + طابع زمني)
 - **إقلاع أسرع**: بصمة الجهاز تُحسب باستعلامات متوازية سريعة
 - **تحقق صارم كل 14 يوماً** مع نبض دوري كل 6 ساعات وسماحية أوفلاين مضبوطة من الإدارة
-
-## ما الجديد في 1.0.0 — Professional Edition؟
-
-- **إصلاح نهائي لمشكلة «الشاشة السوداء»** التي أبلغ عنها بعض المستخدمين على ويندوز:
-  - وضع آمن ذكي: إن تعثر تسريع الرسوميات (GPU) على جهازك يتحول التطبيق تلقائياً للرسم البرمجي دون أي تدخل، مع شاشة تشخيص واضحة بدل النافذة الفارغة
-  - حاجز أخطاء ومراقب إقلاع — أي مشكلة تظهر برسالة وعمل واضح
-- إعادة تطوير كاملة: **React + TypeScript + Tailwind** — 18 شاشة احترافية جديدة
+- إعادة تطوير كاملة: **React + TypeScript + Tailwind** — 18 شاشة احترافية
 - **حفظ فوري متين** لكل عملية بيع — لا فواتير مفقودة أبداً
 - تقارير أرباح وخسائر كاملة، ورديات بفارق صندوق، جرد بفروقات، ذمم وسداد
-- لوحة تحكم إدارية جديدة كلياً للمشرفين + موقع رسمي جديد: https://ash-premium.vercel.app
+- لوحة تحكم إدارية كاملة + موقع رسمي: https://ash-premium.vercel.app
 
 ## المتطلبات
 
@@ -62,6 +63,6 @@ Windows 10/11 (64-bit) · 4GB RAM · 500MB مساحة حرة
 
 ### English summary
 
-ASH Premium is a closed-source Windows desktop suite for retail businesses (POS, inventory, purchasing, reports, customers). Version 1.0.0 is a complete professional rewrite (Electron + React 18 + TypeScript + Tailwind CSS 4) featuring a permanent fix for the reported Windows "black screen" (GPU crash resilience with automatic safe mode, React error boundary, boot watchdog), immediate durable encrypted persistence, 18 fully rebuilt business screens, strict hwid-bound Ed25519 licensing with 14-day offline grace, and a brand-new admin panel + website (Next.js 16 + shadcn/ui + Neon PostgreSQL) at https://ash-premium.vercel.app. First-run activation requires email + phone + activation code issued by the publisher. All rights reserved © 2026 Ash Premium.
+ASH Premium is a closed-source Windows desktop suite for retail businesses (POS, inventory, purchasing, reports, customers). Version 0.0.04 (rebuilt 2026-12-06) ships the definitive fix for the reported Windows "black screen / slow startup": a hardening fuse (`GrantFileProtocolExtraPrivileges`) had been blocking all Vite module scripts on `file://` pages, so no JS ever executed — an empty dark window followed by the 20-second slow-boot dialog. The fix keeps every other hardening layer (ASAR integrity, RunAsNode off, etc.) and adds a hard CI release gate that requires proof the renderer actually booted (file marker), plus a verified end-to-end flow: real activation against the production license server, fully offline operation within the 14-day grace window, and layout compatibility from 1024×700 to 2560×1440. Stack: Electron + React 18 + TypeScript + Tailwind CSS 4, strict hwid-bound Ed25519 licensing, and a brand-new admin panel + website (Next.js 16 + shadcn/ui + Neon PostgreSQL) at https://ash-premium.vercel.app. First-run activation requires email + phone + activation code issued by the publisher. All rights reserved © 2026 Ash Premium.
 
 </div>
