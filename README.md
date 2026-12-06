@@ -6,11 +6,23 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · AI) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.06-amber) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.07-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
 ---
+
+## التحميل — الإصدار 0.0.07 (2026-12-06) — تحصين أمني + هوية زمرّدية + دقة مالية
+
+> 0.0.07 إصدار الهندسة الصلبة: **مطالبات رمز الترخيص الصارمة** (kid/iss/aud/ver مع نافذة قبول مزدوجة — تدوير المفاتيح لن يقفل تفعيلاً نشطاً) + **تحقق event.sender وبوابة ترخيص على كل IPC بيانات** + **قائمة سماح للروابط الخارجية** + **نسخ احتياطية مشفّرة اختيارياً** (الاستيراد النصي القديم يبقى مدعوماً) + **وحدة مال مركزية** بأعداد صحيحة (القيم المرجعية 10.7/99.98/15.23/100.78/0.01/1000.99 بدقة صفرية) + **هوية Premium Emerald + Champagne Gold** كاملة بدون تغيير التخطيط + **مركز الأوامر** بدل سوبر سيرش + **تقارير 6 تبويبات** بتصدير CSV + **معالج إغلاق وردية 3 خطوات** ببطاقة نهاية بريميوم + **صلاحيات يدوية ديناميكية** (منح/منع لكل صلاحية) + **إصلاح الباركود الجذري** (نصف الباركود المطبوع كان غير قابل للمسح!) + **فاتورة A4 ذهبية وإيصال حراري بشعارك** + **لوحة تحكم بمفاتيح on/off حقيقية** وSEO كامل. 127+ اختباراً + فحص متصفح فعلي للتدفق المالي كاملاً.
+
+| الملف | الوصف |
+| --- | --- |
+| `ASH-Premium-Setup-0.0.7.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.7-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
+
+> ملاحظة الترقية: **بياناتكم وأكواد تفعيلكم محفوظة تماماً** — الترقية فوق التثبيت القائم لا تلمس مجلد البيانات إطلاقاً (license + السجل + المفتاح). ملفات هذا الإصدار تحمل الرقم المطبَّع 0.0.7 (تطبيع electron-builder للأصفار البادئة — التطبيق يعرّف نفسه داخلياً 0.0.07).
 
 ## التحميل — الإصدار 0.0.06 (2026-12-06) — ترقية بريميوم شاملة
 
