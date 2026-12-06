@@ -6,24 +6,26 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · AI) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.04-amber) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.05-amber) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
 ---
 
-## التحميل — الإصدار 0.0.04 (إعادة بناء 2026-12-06)
+## التحميل — الإصدار 0.0.05 (2026-12-06) — تدقيق أمني شامل + صحة مالية
+
+> **إن كنت تستخدم 0.0.03 أو أقدم وواجهت شاشة سوداء** — هذه النسخة (مثل 0.0.04) تحتوي الإصلاح الجذري المُثبت. 0.0.05 تضيف: مرتجعات جزئية صحيحة، فصل نقدي/بطاقة/آجل في الورديات، حفظ ذرّي للبيانات مع نسخ احتياطية (DPAPI)، رموز دخول مشفّرة بلا حساب افتراضي، واختبارات آلية شاملة.
 
 | الملف | الوصف |
 |---|---|
-| `ASH-Premium-Setup-0.0.04.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية + اتفاقية ترخيص واضحة |
-| `ASH-Premium-0.0.04-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `ASH-Premium-Setup-0.0.05.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية + اتفاقية ترخيص واضحة |
+| `ASH-Premium-0.0.05-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
 | `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
 | `Ash-Premium-CodeSigning.cer` | شهادة التوقيع البرمجي العامة للناشر (Ash Premium) |
 
-> **تحقق من السلامة (اختياري):** `certutil -hashfile ASH-Premium-Setup-0.0.04.exe SHA256` ثم قارن الناتج مع `SHA256SUMS.txt`.
+> **تحقق من السلامة (اختياري):** `certutil -hashfile ASH-Premium-Setup-0.0.05.exe SHA256` ثم قارن الناتج مع `SHA256SUMS.txt`.
 >
-> **تحقق من التوقيع (اختياري):** حمّل `Ash-Premium-CodeSigning.cer` ثم: `signtool verify /pa /all ASH-Premium-Setup-0.0.04.exe` بعد تثبيت الشهادة في مخزن الجذر الموثوق (لأغراض التحقق اليدوي فقط — ويندوز يعرض الناشر تلقائياً في خصائص الملف ⇐ التوقيعات الرقمية).
+> **تحقق من التوقيع (اختياري):** حمّل `Ash-Premium-CodeSigning.cer` ثم: `signtool verify /pa /all ASH-Premium-Setup-0.0.05.exe` بعد تثبيت الشهادة في مخزن الجذر الموثوق (لأغراض التحقق اليدوي فقط — ويندوز يعرض الناشر تلقائياً في خصائص الملف ⇐ التوقيعات الرقمية).
 
 ## التثبيت
 
