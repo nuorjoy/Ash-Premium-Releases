@@ -6,9 +6,79 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.23-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.28-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.28 (2026-12-09) — إصلاح جذري لمفاتيح الدخول (Passkeys) — أصل localhost الحقيقي
+
+> 0.0.28 يصلح جذر فشل تسجيل مفاتيح الدخول في النسخ المعبّأة منذ 0.0.22: **كروميوم لا يقبل في WebAuthn إلا أصول https أو localhost أو الإضافات** — المخطط المخصص ashapp:// يُرفض قطعياً بـ SecurityError مهما سُجّل قياسياً وآمناً، وقياس مباشر على Electron 45 (xvfb + CDP virtual authenticator) أثبت أن لا علامة ترفع الحظر. **الحل**: الواجهة المعبّأة تُقدَّم الآن من خادم محلي http://localhost:<منفذ عشوائي> (ربط 127.0.0.1 فقط — بلا مطالبة جدار حماية ولا تعرض للشبكة)، rpID = localhost كما في التطوير، وتوقعات المراسم تُشتق من رابط النافذة الحي بمطابقة المنفذ الديناميكي، مع بقاء ashapp:// مساراً صامتاً يفصح بأمانة عن عدم توفر الأصل. العمليات المحلية الغريبة التي تفتح الرابط تحصل على قشرة ثابتة خاوية (بلا جسر IPC ولا بيانات). **إثبات E2E على البناء الحقيقي**: مراسم المُصادق الافتراضي اكتملت على أصل http://localhost:42267 بينما بناء ashapp:// القديم يرمي SecurityError في الاختبار ذاته. **712 اختبار سطح مكتب + TypeScript نظيف في الطبقتين.**
+
+| الملف | الوصف |
+| --- | --- |
+| `ASH-Premium-Setup-0.0.28.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.28-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
+
+> ملاحظة الترقية: **بياناتكم وأكواد تفعيلكم محفوظة تماماً** — الترقية فوق التثبيت القائم لا تلمس مجلد البيانات إطلاقاً (نفس مفتاح DPAPI ونفس الجهاز). إن كنت على 0.0.22–0.0.27 وواجهت فشل تسجيل البصمة/Windows Hello فهذا هو الإصلاح.
+
+---
+
+## الإصدار 0.0.27 (2026-12-09) — تحصين التفعيل الموقّع + لا سقوف مالية + إصلاح تراكم الرسوم + بروفايل المسؤولين
+
+> 0.0.27 إصدار تحصين التفعيل والمال المفتوح: **تفعيل موقّع إلزامياً** — كل استجابة تفعيل موقّعة Ed25519 (مرتبطة بالـ nonce وشاملة كل حقل مخزّن)؛ التوقيع الناقص أو المجرد يُرفض جملة واحدة + **metaSig إلزامي** لتخزين بيانات التحقق (والحاضر غير الصالح يُفسد الاستجابة) + **استمرارية موثّقة** (كتابة ← قراءة ← فك تشفير ← مطابقة هوية) بحالات تخزين صريحة (missing/valid/corrupt/locked/write_failed) — فشل القرص بعد ربط الخادم لا يدّعي نجاحاً دائماً + **pg_advisory_xact_lock على HWID** بترتيب قفل ثابت (hwid←license): سباق تفعيل كودين على الجهاز نفسه مختوم + **إلغاء تفعيل معلّق** (حالة مشفرة تُعاد محاولتها كل ساعة عبر النبضة) — الإخفاق الشبكي المؤقت لا يمسح ترخيصاً صالحاً ولا يتنكر كـ TOKEN_INVALID + **إلغاء فشل ما بعد الالتزام** + **مرجع أكواد أخطاء عربي موحّد** (ACTIVATE_ERROR_AR) + 15 اختبار توقيع عدائي بأزواج مفاتيح Ed25519 حقيقية. **إزالة السقوف المالية** (طلب المالك): فتح الوردية والعدّ النقدي بنطاق دفتر آمن فقط — كان سقف 10M يرفض إقفال 20,700,000؛ تحقق E2E بالمتصفح: فتح وردية 20,700,000.00 ← بيع نقدي 575,397,440.00 (شامل ضريبة 15%) ← إقفال بعدّ 500,345,600.00 بتسوية دقيقة (منتظر 521,045,600 وفارق صادق ‎−20,700,000). **إصلاحات واجهة**: قيمة مركز دائرة طرق الدفع محصورة داخل الفتحة (الرقم المجرد والرمز في السطر الفرعي — لا انسكاب على الحلقة مهما كبر المبلغ) + قائمة مستخدم Topbar وحوار الخروج: مال الجلسة في صف كامل مستقل (لا تكديس في خلايا الأعمدة الثلاثة). **أداء**: مديونيات لوحة التحكم بتمريرة واحدة (كانت تربيعية العملاء×المبيعات) + خرائط أرصدة العملاء والموردين بتمريرة واحدة باختبارات تكافؤ دقيقة + خيارات عميل نقاط البيع محفوظة. **لوحة التحكم**: بروفايل مسؤولين احترافي (هاتف/مسمى وظيفي/ملاحظات بأعمدة إضافية، تعديل البريد بتفرد، حوار بروفايل كامل بوضع تحرير) + Switch تشغيل=أخضر/إيقاف=أحمر (طلب المالك) + إصلاحات أمنية من تدقيق API كامل: كشف الوكلاء الموثوقين من البيئة، احتواء officials.manage (لا منح فوق صلاحياتك، وإعادة تعيين كلمات الآخرين للمالك فقط)، upsert مجزأ ذرّي تحت @@unique(sessionId,idx)، تحديد معدل تغيير كلمة المرور مع القفل، وإغلاق تعداد حالة القفل. **712 اختبار سطح مكتب (17 جديد) + 109 اختبارات خادم — كلها خضراء؛ TypeScript + ESLint + بناء إنتاجي Next.js نظيف.**
+
+| الملف | الوصف |
+| --- | --- |
+| `ASH-Premium-Setup-0.0.27.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.27-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
+
+> ملاحظة الترقية: **بياناتكم وأكواد تفعيلكم محفوظة تماماً** — الترقية فوق التثبيت القائم لا تلمس مجلد البيانات إطلاقاً.
+
+---
+
+## الإصدار 0.0.26 (2026-12-09) — لوحة تحكم متمددة + خطط موسعة + توحيد أيام التراخيص + تجربة دفع فاخرة بخمس مراحل
+
+> 0.0.26 إصدار لوحة التحكم الموسعة: صفحات متمددة وخطط موسعة و**توحيد أيام التراخيص** عبر كل الشاشات (الجدول والتفاصيل والنماذج والبطاقات — مصدر حساب واحد) + **كشف ويندوز 10/11 الدقيق** + **مسح سجل الأحداث** + **تجربة دفع فاخرة بخمس مراحل** (تأكيد ← انتظار الحفظ الدائم ← أنيميشن النجاح ← نغمة تأكيد ← معاينة الفاتورة) مع **حماية مطلقة من تكرار الفوترة** ومفاتيح الصلاحية + **جرد دقيق لكل متغير** + إصلاحات أداء الخادم. **695 اختبار سطح مكتب + 109 اختبارات خادم.**
+
+| الملف | الوصف |
+| --- | --- |
+| `ASH-Premium-Setup-0.0.26.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.26-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
+
+> ملاحظة الترقية: **بياناتكم وأكواد تفعيلكم محفوظة تماماً** — الترقية فوق التثبيت القائم لا تلمس مجلد البيانات إطلاقاً.
+
+---
+
+## الإصدار 0.0.25 (2026-12-09) — الشاشات الكبيرة + طرق الدفع الديناميكية + التسلسل وIMEI + شاشة الترحيب
+
+> 0.0.25 إصدار الشاشات الكبيرة والتجربة: **تجاوب 16 و21 بوصة** — إطار سائل يتمدد حتى 1760px (و1920px للفائقة) بلا أشرطة تمرير أفقية، والأرقام الضخمة تبقى داخل بطاقاتها في كل حالات العرض (موثق بالقياس على 1280→2560 وتشمل عملات الـ3 منازل) + **تبويب «الدفع»** — طرق دفع ديناميكية (إضافة/إعادة تسمية/إيقاف/حذف) بحماية «نقدي» الأساسية من الحذف، والمرتبط بالحركات يُحذف بالرفض مع بديل الإيقاف، وسكك المحاسبة محفوظة + **منتقي متغيرات نقاط البيع** (اللون/السعة/السعر/المخزون) — المنتجات متعددة المتغيرات تُباع مجدداً + **الرقم التسلسلي وIMEI** (15 رقماً) بحقل «إجباري عند البيع» يُطبّق على السطر قبل الإتمام ويُطبع في الإيصال والفاتورة ويُبحث به في الضمان + **إدارة Passkey من الدرجة الأولى** (بطاقة رأس + شارات + لوحة إدارة لكل مستخدم) + **شاشة ترحيب Intro بثلاث مراحل سينمائية** (الهوية ← المزايا ← الجاهزية) بصور مولّدة بهوية النظام + إصلاح جذر Switch الـRTL في لوحة التحكم (القرص خارج المسار عند التشغيل — قياس حي 0px تجاوز) + **رفع صور الإعلانات حتى 10MB** (رفع مجزأ يتخطى حدود serverless بكاش دائم) + **الخادم الرسمي الجديد: ashpremium.vercel.app**. **667 اختبار سطح مكتب (73 جديد) + 109 اختبارات خادم (17 جديد) + TypeScript نظيف ثلاثياً + بناء إنتاجي نظيف — لا تغيير في الألوان أو الهوية أو التنقل.**
+
+| الملف | الوصف |
+| --- | --- |
+| `ASH-Premium-Setup-0.0.25.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.25-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
+
+> ملاحظة الترقية: **بياناتكم وأكواد تفعيلكم محفوظة تماماً** — الترقية فوق التثبيت القائم لا تلمس مجلد البيانات إطلاقاً.
+
+---
+
+## الإصدار 0.0.24 (2026-12-08) — التحكم الاحترافي في التحديثات + نظام الإعلانات الموقّع
+
+> 0.0.24 إصدار التحكم والتواصل: **مفتاح رئيسي «توزيع التحديثات على المشتركين»** في لوحة التحكم ← الإعدادات — عند الإيقاف يرى كل مشترك أن نسخته محدّثة بلا إشعارات تحديث ولا تحديث إجباري، مع بقاء التحقق من التراخيص والبيانات المحلية كما هي تماماً + **نظام إعلانات كامل** (نصية · بانرات · متحركة · عروض خصومات) بجدولة (تاريخ بداية/نهاية) وأولوية عرض ونشر فوري بمفتاح تبديل لكل إعلان، **والتسليم موقّع تشفيرياً (Ed25519 / adsSig) عبر قناة مستقلة تماماً عن ملاحظات الإصدار** — أي تلاعب يُرفض بالكامل قبل العرض + عرض داخل التطبيق: شريط متحرك قابل للإيقاف بالمرور، بطاقات نصية، شارات خصم بنسبة ذهبية، بانرات صور، وإخفاء بجلسة واحدة + **أيقونات تواصل Premium ذهبية** في فوتر الموقع (واتساب، تيليجرام، سناب شات، إنستغرام، منصة X، تيك توك، فيسبوك، يوتيوب) تُدار من لوحة التحكم (حساب @ أو رابط https) + **صلاحيتان جديدتان** (عرض/إدارة الإعلانات) مع قالب «مسؤول إعلانات» + كل العمليات في سجل التدقيق بالفاعل وعنوان IP وقبل/بعد + فرض https على روابط وصور الإعلانات وقناة IPC مخصصة ترفض أي بروتوكول غير https. قاعدة البيانات: جدول إعلانات إضافي فقط؛ جميع بيانات العملاء والتراخيص والأحداث سليمة (تحقق قبل/بعد). **563 اختبار سطح مكتب + 92 اختبار خادم + TypeScript نظيف ثلاثياً + بناء إنتاجي نظيف — لا تغيير في الألوان أو الهوية أو التصميم — إضافات فقط.**
+
+| الملف | الوصف |
+| --- | --- |
+| `ASH-Premium-Setup-0.0.24.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.24-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
+
+> ملاحظة الترقية: **بياناتكم وأكواد تفعيلكم محفوظة تماماً** — الترقية فوق التثبيت القائم لا تلمس مجلد البيانات إطلاقاً. ترقية آمنة من أي إصدار سابق — البيانات المحلية والإعدادات والتراخيص تنتقل دون أي خطوة يدوية.
 
 ---
 
@@ -250,6 +320,6 @@ Windows 10/11 (64-bit) · 4GB RAM · 500MB مساحة حرة
 
 ### English summary
 
-ASH Premium is a closed-source Windows desktop suite for retail businesses (POS, inventory, purchasing, reports, customers). Version 0.0.09 (2026-12-07) hardens licensing availability (a rate-limited heartbeat no longer wipes the license — terminal locks require an explicit signed server decision; heartbeats carry an Ed25519-bound nonce against replay), fully localizes the admin panel into Arabic (event details, OS names, times, chart months), and redesigns the license-detail view as a premium centered dialog. Earlier 0.0.06 (2026-12-06) was a deep premium upgrade: Argon2id PIN hashing (pure WASM, OWASP parameters) with a transparent PBKDF2 upgrade-on-login path; a strict 3-layer permission system (22 permissions × 3 roles) enforced in the data layer so the UI cannot bypass it; Ctrl+K SuperSearch across the entire app; product variants (color/capacity/bundle) with own SKU/barcode/price/stock and a master-equals-sum stock invariant; auto-generated editable SKUs (ASH-XX-####) and internal EAN-13 barcodes (GS1 store prefix + check digit); barcode-first selling; a premium thermal receipt with a real scannable EAN-13 barcode of the invoice number and 30 rotating thank-you messages; native PDF export (POS / sales / returns / Z-report); expense receipt attachments (images + PDF ≤ 5MB) behind a strict MIME whitelist; a smart topbar and a six-tab settings hub with light mode as default; deep inventory intelligence and premium report charts. Dual-key Ed25519 license verification keeps 0.0.04/0.0.05 tokens valid — no re-activation required. The earlier Windows "black screen / slow startup" issue was definitively root-caused and fixed in 0.0.04+ (the disabled GrantFileProtocolExtraPrivileges fuse had blocked all module scripts on file://, so no JS ever executed), and every release since passes a hard CI gate that requires proof the renderer actually booted before publishing. Stack: Electron + React 18 + TypeScript + Tailwind CSS 4, hwid-bound Ed25519 licensing, and an admin panel + website (Next.js 16 + shadcn/ui + Neon PostgreSQL) at https://ash-premium.vercel.app. First-run activation requires email + phone + activation code issued by the publisher. All rights reserved © 2026 Ash Premium.
+ASH Premium is a closed-source Windows desktop suite for retail businesses (POS, inventory, purchasing, reports, customers, converter). Version 0.0.28 (2026-12-09) root-fixes packaged passkey enrollment at the WebAuthn origin level — Chromium accepts only https/localhost/extension origins, so the packaged renderer now serves from a loopback localhost server on a dynamic port (127.0.0.1-only bind) while ashapp:// remains an honest silent fallback; E2E-verified on the real build with a virtual authenticator. Version 0.0.27 (2026-12-09) hardened activation end-to-end (mandatory Ed25519-signed nonce-bound activation envelopes, verified persistence with explicit storage states, advisory-locked same-device activation races, pending-deactivation retry) and removed financial caps in favor of ledger-safe ranges, plus officials profiles and a full server API security pass. Version 0.0.09 (2026-12-07) hardens licensing availability (a rate-limited heartbeat no longer wipes the license — terminal locks require an explicit signed server decision; heartbeats carry an Ed25519-bound nonce against replay), fully localizes the admin panel into Arabic (event details, OS names, times, chart months), and redesigns the license-detail view as a premium centered dialog. Earlier 0.0.06 (2026-12-06) was a deep premium upgrade: Argon2id PIN hashing (pure WASM, OWASP parameters) with a transparent PBKDF2 upgrade-on-login path; a strict 3-layer permission system (22 permissions × 3 roles) enforced in the data layer so the UI cannot bypass it; Ctrl+K SuperSearch across the entire app; product variants (color/capacity/bundle) with own SKU/barcode/price/stock and a master-equals-sum stock invariant; auto-generated editable SKUs (ASH-XX-####) and internal EAN-13 barcodes (GS1 store prefix + check digit); barcode-first selling; a premium thermal receipt with a real scannable EAN-13 barcode of the invoice number and 30 rotating thank-you messages; native PDF export (POS / sales / returns / Z-report); expense receipt attachments (images + PDF ≤ 5MB) behind a strict MIME whitelist; a smart topbar and a six-tab settings hub with light mode as default; deep inventory intelligence and premium report charts. Dual-key Ed25519 license verification keeps 0.0.04/0.0.05 tokens valid — no re-activation required. The earlier Windows "black screen / slow startup" issue was definitively root-caused and fixed in 0.0.04+ (the disabled GrantFileProtocolExtraPrivileges fuse had blocked all module scripts on file://, so no JS ever executed), and every release since passes a hard CI gate that requires proof the renderer actually booted before publishing. Stack: Electron + React 18 + TypeScript + Tailwind CSS 4, hwid-bound Ed25519 licensing, and an admin panel + website (Next.js 16 + shadcn/ui + Neon PostgreSQL) at https://ash-premium.vercel.app. First-run activation requires email + phone + activation code issued by the publisher. All rights reserved © 2026 Ash Premium.
 
 </div>
