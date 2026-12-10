@@ -6,9 +6,22 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.35-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.36-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.36 (2026-12-10) — هجرة scrypt → Argon2id الشاملة: كلمات مرور الموقع + مفاتيح تشفير سطح المكتب
+
+> 0.0.36 ينفّذ توجيه المالك بتغيير كل scrypt إلى argon2 بطريقة احترافية: **كلمات مرور لوحة الإدارة تصبح Argon2id** (PHC قياسية بمعاملات OWASP مُرمّزة داخل الهاش — إغلاق ملاحظة تدقيق قديمة بنيوياً)، مع توافق كامل: كل صف scrypt قائم في الإنتاج يستمر بالتحقق، و**يُرقَّى تلقائياً إلى Argon2id عند أول دخول ناجح** (رحلة كتابة واحدة، بلا انقطاع وبلا إعادة تعيين لأي كلمة مرور). **مفاتيح تشفير بيانات سطح المكتب (الأظرفة) تنتقل إلى Argon2id** عبر hash-wasm الخالصة (WASM بلا أي وحدة native — نفس سياسة المشروع منذ البداية): كل كتابة جديدة تُصدر ظرف v3 بـ kdf مُعلَن، وأظرفة v2/v1 القديمة — دفتر أعمالك وترخيصك ونسخك الاحتياطية — **تبقى مقروءة بمفاتيحها الأصلية للأبد**، والهجرة تدريجية مع كل حفظ (بلا خطوة ترحيل وبلا أدنى فقد بيانات). القياس الفعلي: ≈63ms/هاش. **773/773 اختبار سطح مكتب (منها مصفوفة توافق 6 حالات على ملفات قرص حقيقية) + 130/130 خادم موقع + TypeScript صارم نظيف + بناء إنتاج على CI نجح.** الترقية آمنة تماماً — لا ترحيلات، بياناتك المحلية وترخيصك كما هي، **وصفر تغيير بصري**.
+
+| الملف | الوصف |
+| --- | --- |
+| `ASH-Premium-Setup-0.0.36.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.36-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `SHA256SUMS.txt` | بصمات SHA-256 للتحقق من سلامة الملفات |
+
 
 ---
 
