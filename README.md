@@ -6,9 +6,21 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.36-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.37-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.37 (2026-12-10) — ثنائية اللغة الكاملة (عربي ⇄ English) + اسم المتجر Premium + معالج أول تشغيل بمعرف الدخول + هوية الوحدة الفريدة
+
+> 0.0.37 ينفّذ توجيهات المالك الخمس دفعة واحدة: **التطبيق ثنائي اللغة بالكامل** (زر تبديل عربي/English في الشريط العلوي + قسم في الإعدادات — زهاء 2,400 مفتاح قاموس يغطي كل الشاشات ورسائل الدفتر وقالب الطباعة، ورسائل التحقق الأصلية للمتصفح مثل «Please fill out this field» تُعرض من قاموس لغة التطبيق)، **اسم المتجر بشارة ذهبية Premium** في الشريط العلوي على كل المقاسات، **معالج أول تشغيل من خطوتين** (بيانات المتجر ثم حساب المدير مع حقل «معرف الدخول» الإجباري — وشاشة القفل تقبل المعرف مع الرمز)، **الرقم التسلسلي/IMEI هوية إجبارية (*) وفريدة فرادة عميقة داخل النظام** (حُذف مفتاح «إجبار عند البيع» نهائياً: لا تكرار بين المنتجات ولا استعادة هوية مبيعة — ويُدقق عند البيع أيضاً)، و**صورة المنتج بمفتاح Premium** (رفع + ضغط محلي 512px + معاينة في الجدول والبطاقة). **804/804 اختبار (31 جديدة) + TypeScript صارم نظيف + بناء إنتاجي نظيف — وصفر تغيير في الهوية البصرية.**
+
+| الملف | الوصف |
+| --- | --- |
+| `ASH-Premium-Setup-0.0.37.exe` | المثبّت الرسمي (موصى به) — NSIS بالعربية/الإنجليزية |
+| `ASH-Premium-0.0.37-Portable.exe` | نسخة محمولة تعمل دون تثبيت |
+| `SHA256SUMS.txt` | بصمات SHA-256 للأصول الثلاث |
 
 ---
 
