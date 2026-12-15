@@ -6,11 +6,30 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.71-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.72-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
 ---
+
+## الإصدار 0.0.72 (2026-12-15) — الجولة ٤٥ (توجيهات المالك): مفتاح التحديث التلقائي الاحترافي + دقة مؤسسية للمحرك + توجيهات الواجهة
+
+> ASH Premium 0.0.72 — الجولة ٤٥: **(١) مفتاح التحديث التلقائي switch on/off بدلالات المؤسسات:** تفضيل **مملوك للعملية الأساسية** محفوظ في `updater-prefs.json` بتحليل صارم (أي خردة تُفضّل الافتراضي: التشغيل)؛ **التشغيل** = خط الجولة ٤٢ كاملًا (فحص ٣٠ ث/٦ س + تنزيل تفاضلي صامت + تثبيت عند الإغلاق)، **والإيقاف** = لا شيء من تلقاء نفسه إطلاقًا — لا فحص خلفي ولا تنزيل ولا تثبيت-عند-إغلاق؛ الفحص اليدوي يُخبِر فقط (طور `available`) وزر «تنزيل التحديث الآن» ينزّل بيد المستخدم (نفس blockmap/sha512) ثم «إعادة التشغيل والتحديث». **(٢) دقة مؤسسية:** إصلاح حقيقي — التفعيل بعد الإقلاع لم يكن يشغّل المحرك أبدًا (أول جلسة لتثبيت نظيف = بلا أي فحص خلفي)؛ بوابة عدم الاتصال (net.isOnline)؛ المُجهَّز لا يُعاد فحصه (سلوك كروم)؛ إعادة محاولة واحدة بعد ١٥ دقيقة للفشل العابر؛ و`quitAndInstall` الرامي يُصنَّف بدل رفض خام. **(٣) مراجعة تفعيل معمّقة:** المسار كاملًا (شاشة ← IPC ← license.ts ← الخادم ← init/verifyRemote) + قياس حي للقنوات السبع — سليمة كلها. **(٤) توجيهات الواجهة:** حذف قسم «ملف الترخيص» كاملاً بلا أثر · اسم المطوّر عاد إلى **نورالدين عثمان** · أيقونة الموقع الرسمية (favicon) بألوان الهوية (الزمرد + الشامبانيا) في صفحة الهبوط ولوحة التحكم · حذف النص التلميحي لأيقونة سطح المكتب. **التحقق:** سطح المكتب 2041/2041 (93 ملفًا) · الموقع 303/303 · TypeScript صارم ×3 · ESLint صفر أخطاء — التقرير الكامل: `AUDIT_REPORT.md` في مستودع المصدر.
+
+<details>
+<summary><b>تنزيل 0.0.72</b></summary>
+
+| الملف | الاستخدام |
+|---|---|
+| `ASH-Premium-Setup-0.0.72.exe` | التثبيت الكامل (المُحدَّث تلقائيًا) |
+| `ASH-Premium-0.0.72-Portable.exe` | النسخة المحمولة (تثبيت يدوي) |
+| `latest.yml` + `.blockmap` | قناة التحديث التلقائي (لا تحذفهما) |
+| `SHA256SUMS.txt` | بصمات التحقق |
+
+</details>
+
+---
+
 
 ## الإصدار 0.0.71 (2026-12-15) — الجولة ٤٤: التدقيق المعمّق الشامل للأسطول المُشحَّن — محرك مرتجعات مطابِق + ستة حراس دفترية + تسمية مالية موحدة + لقطة الضمان
 
