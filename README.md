@@ -6,11 +6,27 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.79-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.80-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
 ---
+
+## الإصدار 0.0.80 (2026-12-17) — الجولة ٥٣: المفاتيح الموحّدة أخضر/أحمر + الطباعة والتحديث التلقائي Off افتراضياً + مراجعة الكود الميت
+
+> ASH Premium 0.0.80 — الجولة ٥٣ (توجيهات المالك الأربعة): **(١) مفاتيح التشغيل/الإيقاف موحّدة في كل التطبيق:** «تشغيل» = **أخضر** و«إيقاف» = **أحمر** في كل المواضع — المكوّن المشترك `GoldSwitch` + مفتاح إدارة الصلاحيات في Users + مفتاح الإعدادات (يخدم تبويب الإيصال وتبويب عن النظام) — رموز دلالية موجودة (لا ألوان جديدة) ونفس القياسات في كل مكان (قضيب h-6 w-10 · قرص أبيض h-5 w-5 بظل · مواضع منطقية تنعكس صحيحاً في RTL وLTR — عقد الجولة ٥٢ محفوظ)، والسمتان الداكنة والفاتحة WCAG-AA على الحالتين · **(٢) الطباعة التلقائية (تبويب الإيصال) على Off افتراضياً:** الافتراضي false في بذرة المتجر وبذرة الإعدادات + **قطبية موحّدة `=== true`** أصلحت تناقضاً حقيقياً — نقاط البيع كانت تطبع صامتة (دفتر ما قبل الحقل `undefined`) بينما المفتاح يعرض «إيقاف» — الآن `undefined` = متوقفة في كل مكان، مع **قلب لمرة واحدة للتركيبات القائمة** بعلامة localStorage وحفظ فوري على القرص — وما يفعله التاجر بالمفتاح بعدها محفوظ كما هو · **(٣) التحديث التلقائي (تبويب عن النظام) على Off افتراضياً:** الوثيقة الجديدة (الخردة/الغياب تسقط إلى OFF — لا يمكن لملف تالف أن يُشغّل تنزيلاً صامتاً) + المحايد يحمل الافتراضي الجديد + **قلب لمرة واحدة للتركيبات القائمة** بعلامة ملف تُكتب فقط بعد نجاح الحالة — التثبيت الصامت خلف ظهر التاجر لم يعد الافتراض؛ التحديث قرار صريح · **(٤) مراجعة الكود الميت بعملاء متخصصين وتنظيف المؤكد:** عاملان متوازيان فحصا كل السطح قبل أي حذف (الواجهة ١٣٥ ملفاً · الجوهر + الموقع + السكربتات) ولا يُحذف إلا ما اجتمع عليه التصنيفان — **١٤ رمزاً في الواجهة** (StackedBarChart وواجهاته الثلاث · ToolbarLabeledSelect · canAttach · LANGS · imageInputMessage · allRoleDefs · ROLE_DESCS · permissionGroupsBi · isRecoveryHashShape · serialCountOf · missingUnitsSerialMessage · validCapacity · countAr · getSaveError) و**٣ في طبقة الجوهر** (readWithBackupBufSync · ActivateWireEnvelope · VerifyMetaWireEnvelope) و**الموقع: ملفات وتبعيات وأصول ميتة** (tailwind.config.ts · icon-brand.svg · AD_IMAGE_MIME_LABELS · ٥ تبعيات ميتة مع lockfile) — كل حذف محروس بـ18 اختباراً جديداً تقفل التوجيهات الأربعة. **التحقق:** سطح المكتب **2333/2333 (١٠١ ملف)** · الموقع **334/334** · TypeScript صارم ×3 · ESLint صفر · بوابة installer-premium 9/9 · SHA256SUMS self-check سليم · Setup **122,038,768 بايت** بشهادة sha512 مطابقة بايت-ببايت لlatest.yml مع تنزيل حي كامل مطابق (9.8 ثانية) — والقنوات الحية كلها خضراء: GitHub Release v0.0.80 بالأصول الخمسة · Neon latestVersion=0.0.80 + downloadUrl + ملاحظات الجولة على قناة المالك الحرفية (channel_binding=require) · إنتاج Vercel READY يقدّم /api/latest بـ0.0.80 ويعيد /api/download بـ302 إلى الأصل الموقَّع · الثلاثية 0.0.80 متزامنة.
+
+<details>
+<summary><b>تنزيل 0.0.80</b></summary>
+
+| الملف | الاستخدام |
+|---|---|
+| `ASH-Premium-Setup-0.0.80.exe` (122,038,768 بايت) | التثبيت الكامل (المُحدَّث تلقائيًا) |
+| `ASH-Premium-0.0.80-Portable.exe` (108,609,163 بايت) | النسخة المحمولة (تثبيت يدوي) |
+| `latest.yml` (354 بايت) + `.blockmap` (128,557 بايت) | قناة التحديث التلقائي (لا تحذفهما) |
+| `SHA256SUMS` (193 بايت) | بصمات التحقق |
+
+</details>
 
 ## الإصدار 0.0.79 (2026-12-17) — الجولة ٥٢: رموز العملات بالإنجليزية + المحاذاة الكاملة للغتين + سجل النشاط الإنجليزي
 
