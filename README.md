@@ -6,9 +6,28 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.82-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.83-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.83 (2026-12-17) — الجولة ٥٦: أسماء العملات النقية + سجل نشاط إنجليزي كامل + لوحة اللون على التطبيق كاملاً + المحاذاة الإنجليزية أقصى اليسار
+
+> ASH Premium 0.0.83 — الجولة ٥٦ (توجيهات المالك الثمانية): **(1) أسماء العملات الاحترافية النقية:** منتقي العملات يعرض الاسم المحلي فقط — «Sudanese Pound» / «جنيه سوداني» — بلا أكواد أو أعلام أو رموز، و115 عملة كلها بالصيغة نفسها؛ رابط العملة في التبويب العام «Current currency: Saudi Riyal» (كان الكود يتكرر مرتين بالإنجليزية)، ومنتقي عملة التسعير الصعبة في المنتجات يقود بالاسم المحلي، وتفرد الأسماء EN/AR مثبَّت اختبارياً للكتالوج كاملاً · **(2) سجل النشاط إنجليزي كامل:** بالإنجليزية كل شيء احترافي — الفعل والتفاصيل المعاد بناؤها من القاموس + تسميات حقول الإعدادات الـ17 مترجمة وقت العرض (خريطة عكسية بلا تغيير بيانات) + فئات المصاريف عبر المكتبة الموحدة + «عميل نقدي» = «Cash customer»؛ العربية بايت-ببايت كما كانت، والقيود القديمة (قبل 0.0.41) خاماً بعقد البيانات · **(3) لوحة اللون مطبقة كاملاً:** 13 تدرجاً زمردياً مضمّناً (الشعار، الصور الرمزية، علامات الإقلاع، التفعيل، المعالج، الجولة التعريفية، المقدمة) تتبع اللوحة المختارة؛ ظل الزر الأساسي مشتق من اللوحة (color-mix) بالهندسة نفسها؛ أصناف text-primaryink الميتة صارت حية (رقائق التصفية + الترقيم)؛ معاينة الثيم تتبع اللوحة؛ العينات واعية للوضع الداكن/الفاتح؛ إصلاح أعمدة الباركود الشفافة؛ ولون النافذة قبل الرسم يطابق الخلفية — والطباعة والذهب والدلالات مجمّدة · **(4) الأدوار بالإنجليزية:** الاسم والوصف الإنجليزية عبر الحلول ثنائية اللغة (كان الوصف العربي الخام يظهر بالإنجليزية) + شارة الاسم الإنجليزي في العربية فقط + عنوان حوار التحرير ثنائي اللغة + الألسنة الإنجليزية بعرضها الطبيعي أقصى اليسار والعربية ممتدة · **(5-7) المحاذاة الإنجليزية أقصى اليسار (16 شاشة):** التقارير (مقارنة بالفترة + أحدث الفواتير + كل الجداول)، الضمان، الجرد، الوردية، المصروفات، الموردون، الصيانة، العملاء، عروض الأسعار، المشتريات، المرتجعات، المبيعات، المخزون (ومنها آخر حركات المخزون)، المنتجات، نقاط البيع، والمستخدمون (الأدوار/الصلاحيات) — عبر moneyAlign() مع حفظ العربية بلا تغيير بايت · **(8) «عميل نقدي» = «Cash customer»** موحّدة في كل مكان (القاموسان + cashCustomerBi() توحّد القيم المخزنة بالاتجاهين وقت العرض) وفي الفاتورة «نقدي» = «Cash» · **التحقق:** سطح المكتب **2511/2511 (110 ملفات، منها 134 اختبار جولة ٥٦ جديدة)** · الموقع **334/334** · TypeScript صارم ×2 نظيف · ESLint صفر/صفر · Setup **122,080,502 بايت** بشهادة sha512 مطابقة بايت-ببايت لـlatest.yml مع تنزيل حي كامل مطابق (11.1 ثانية) وRange 206 على الـblockmap + تحقق حي في المتصفح (المبيعات، التقارير، الأدوار، سجل النشاط، العملات، لوحة sapphire) — والقنوات الحية: GitHub Release v0.0.83 بالأصول الخمسة · Neon latestVersion=0.0.83 · إنتاج Vercel يقدّم /api/latest بـ0.0.83 و/api/download بـ302 إلى الأصل الموقّع.
+
+<details>
+<summary><b>تنزيل 0.0.83</b></summary>
+
+| الملف | الحجم | SHA-256 |
+|---|---|---|
+| [ASH-Premium-Setup-0.0.83.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.83/ASH-Premium-Setup-0.0.83.exe) | 122,080,502 بايت | `1da01ee4b291c98f56514b45e6526aea8adeb2f384ee186091de3cf43fa47179` |
+| [ASH-Premium-0.0.83-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.83/ASH-Premium-0.0.83-Portable.exe) | 108,646,423 بايت | `45f3c7a51627450cf884da3b01ebc022ba38af61b58712bc6a375409b7e792ae` |
+| [ASH-Premium-Setup-0.0.83.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.83/ASH-Premium-Setup-0.0.83.exe.blockmap) | 129,043 بايت | `5251c84db6174faeb608cd12582240392bc24e00b0d20bfd2ae4b892b48fbeb9` |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.83/latest.yml) | 354 بايت | — (توقيع sha512 التحديثي) |
+| [SHA256SUMS](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.83/SHA256SUMS) | 297 بايت | — |
+
+</details>
 
 ---
 
