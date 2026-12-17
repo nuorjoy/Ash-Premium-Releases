@@ -6,9 +6,28 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.83-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.84-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.84 (2026-12-17) — الجولة ٥٧: خلفية صفحة الدخول + «عدم إظهاره مرة أخرى» + بروفايل العميل + نظام النقاط + التحديث التلقائي ON + الباركود المتعدد + الضريبة 0
+
+> ASH Premium 0.0.84 — الجولة ٥٧ (التزامات المالك السبعة المتبقية): **(1) خلفية صفحة تسجيل الدخول:** خلفية Ash wallpaper — أصل المقدمة نفسه بايت-ببايت — تغطي شاشة القفل خلف بطاقة الدخول بقناع قراءة حسب السمة (الداكن سينمائي متصل بالمقدمة، والفاتح حجاب أبيض هادئ)؛ البطاقة والهوية كما كانتا حرفياً · **(2) «عدم إظهاره مرة أخرى» في الجولة التعريفية:** خانة تحديد صريحة في تذييل كل خطوة — مفعّلة افتراضياً (عقد أول تثبيت مرة واحدة)، وإلغاؤها يعيد الجولة في الإقلاع التالي، وكل طرق الإغلاق تحترم الخيار، وإعادتها من الدليل تعمل دائماً · **(3) بروفايل العميل Premium:** حوار شامل من صف العميل — الهوية والمؤشرات (إجمالي المشتريات بعدد الفواتير، الرصيد الحالي، نقاط الولاء، آخر شراء) وسجل آخر ١٢ فاتورة و٨ سدادات — كله مشتق من الدفتر القائم بلا حقل جديد · **(4) نظام النقاط:** عملاؤك يكسبون نقاطاً من كل فاتورة عند تفعيل كسب النقاط — محرك وحدات صغرى صحيح (floor(الإجمالي ÷ المبلغ للدفعة) × النقاط) لعميل مسمّى فقط، والعكس عند الإرجاع تراكمي كامل (لا خسارة تقريب ولا سالب)؛ تبويب «النقاط» في الإعدادات: مفتاح تشغيل/إيقاف فوري + معدّل كسب بتحقق صارم + مثال حي؛ الكسب يُعلن في تهنئة الدفع ويظهر في البروفايل؛ التفعيل قرار صريح — كل قاعدة قائمة تعمل كما كانت · **(5) التحديث التلقائي ON افتراضياً:** التثبيت الجديد يفحص وينزّل ويثبّت تلقائياً، واختيار التاجر المخزّن يُحترم دائماً في الاتجاهين · **(6) نظام الباركود المتعدد:** كل صنف يقبل حتى ١٠ أكواد بديلة (٦–١٤ رقماً) تحلّ عليها كل طرق البحث والمسح — نقطة البيع، البحث الشامل Ctrl+K، المنتجات، والمخزون — بفرادة صارمة عبر الكتالوج كله ورسائل رفض دقيقة؛ الطباعة تبقى على الباركود الرئيسي · **(7) الضريبة الافتراضية 0:** التثبيت الجديد يبدأ بلا ضريبة — والقاعدة المخزّنة (15% أو غيرها) لا تُمسّ أبداً · **التحقق:** سطح المكتب **2552/2552 (111 ملفاً، منها 41 اختبار جولة ٥٧ جديدة)** · الموقع **334/334** · TypeScript صارم ×2 نظيف · ESLint صفر/صفر · Setup **122,087,265 بايت** بشهادة sha512 مطابقة بايت-ببايت لـlatest.yml مع تنزيل حي كامل مطابق (13 ثانية) وRange 206 على الـblockmap — والقنوات الحية: GitHub Release v0.0.84 بالأصول الخمسة · Neon latestVersion=0.0.84 · إنتاج Vercel يقدّم /api/latest بـ0.0.84 ويعيد /api/download بـ302 إلى الأصل الموقّع · الثلاثية 0.0.84 متزامنة.
+
+<details>
+<summary><b>تنزيل 0.0.84</b></summary>
+
+| الملف | الحجم | SHA-256 |
+|---|---|---|
+| [ASH-Premium-Setup-0.0.84.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.84/ASH-Premium-Setup-0.0.84.exe) | 122,087,265 بايت | `2ff28a43c4082821f590fb8cd0eea49f4ae29b25e936792aa6905f6672222428` |
+| [ASH-Premium-0.0.84-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.84/ASH-Premium-0.0.84-Portable.exe) | 108,654,659 بايت | `67de3e82f24aecf17f4cac02363c3a590af574d463923c9c817e3fafafd0ad78` |
+| [ASH-Premium-Setup-0.0.84.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.84/ASH-Premium-Setup-0.0.84.exe.blockmap) | 128,541 بايت | `e62b832cd8f7a3367653b580d45fca901dcfcec7ea26b6a441e04ef6ee53c89c` |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.84/latest.yml) | 354 بايت | — (توقيع sha512 التحديثي) |
+| [SHA256SUMS](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.84/SHA256SUMS) | 193 بايت | — |
+
+</details>
 
 ---
 
