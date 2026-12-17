@@ -6,9 +6,28 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.85-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.86-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.86 (2026-12-17) — الجولة ٥٩: إصلاح الجولة التعريفية جذرياً + صفحة الدعم المتكاملة + إعادة تجديد الترخيص والتواصل مع الإدارة
+
+> ASH Premium 0.0.86 — الجولة ٥٩ (توجيهات المالك الخمسة): **(1) إصلاح جذري معياري ل«الجولة التعريفية تظهر مع كل فتح رغم (عدم إظهاره مرة أخرى)»:** السبب الجذري المُقاس: العارض المُغلّف يُقدّم من خادم loopback على منفذ عشوائي جديد كل إقلاع (بنية 0.0.27 لأجل WebAuthn) وlocalStorage محصور بالأصل — فمنفذ جديد = أصل جديد فارغ فتبخّرت كل العلامات بين الإقلاعات. العلاج مثل أنظمة الشركات الكبيرة: تفضيلات محلية دائمة يملكها محرك التطبيق في local-prefs.json عبر جسور متزامنة بدلالات localStorage حرفياً (تحقق صارم: مفتاح بنمط آمن ≤١٢٨ محرفاً، قيمة ≤٤٠٩٦، خريطة ≤٥١٢ مدخلاً مع إزاحة الأقدم إدراجاً، كتابة ذرّية tmp ثم rename). وكل مستهلكي localStorage الخمسة انتقلوا إليها: علامة الجولة · لغة الواجهة (كانت تعود للعربية مع كل فتح) · توست انتهاء الترخيص اليومي (كان يتكرر كل جلسة) · علامتا ترحيل الدفتر · **(2) صفحة الدعم المتكاملة في لوحة التحكم (/admin ← الدعم):** تذاكر التطبيق بأربع فئات (إعادة تجديد · مشكلة تفعيل · ملاحظة/اقتراح · استفسار عام) ببطاقات إحصاء حية (المفتوحة · قيد المتابعة · المستكملة هذا الشهر · مشاكل التفعيل) وبحث وفلترة وترقيم وتصدير CSV وحوار تفصيلي احترافي (نص الطلب + قنوات التواصل بنسخة واحدة + السياق التقني) بسير عمل حالات كامل (مفتوحة ← قيد المتابعة ← مستكملة/مغلقة + إعادة فتح) وملاحظة داخلية للفريق وكل تحويل موثّق في سجل الأحداث؛ صلاحيتان جديدتان (support.view/support.manage) + قالب «مسؤول دعم» محدّث؛ قناة عامة محدودة المعدل (6/10 دقائق لكل IP) بتحقق صارم من كل حقل وجدول SupportTicket على Neon بفهارس كاملة · **(3) إعادة تجديد الترخيص + التواصل مع الإدارة (تبويب الترخيص ← حالة الترخيص):** زر «إعادة تجديد الترخيص» الذهبي (للتراخيص المحددة) + زر «التواصل مع الإدارة» يفتحان حوار دعم احترافياً بأربع فئات بأيقونات + قنوات التواصل الرسمية حية من إعدادات المالك على الخادم (واتساب عبر المتصفح · بريد وهاتف بنسخة واحدة · أوقات الدعم) وطلب التجديد يُملأ مسبقاً (الكود المقنّع + الخطة + المتبقي) والسياق التقني (الإصدار/النظام/بصمة الجهاز 16 محرفاً) يُرفَق تلقائياً من المحرك — **ورقم متابعة موثّق** يعود من الخادم ويُعرض ذهبياً كبيراً مع تعليمات حفظه · **(4+5) التحقق الحي:** سطح المكتب **2633/2633 (113 ملفاً، منها 26 اختبار جولة ٥٩ جديدة)** · الموقع **334/334** · TypeScript صارم ×2 نظيف · ESLint صفر/صفر · Setup **122,101,487 بايت** بشهادة sha512 مطابقة بايت-ببايت لlatest.yml مع تنزيل حي كامل مطابق (14 ثانية) وRange 206 على الblockmap · 14/14 من مفاتيح الجولة ٥٩ داخل app.asar المُسلّم · مزيل التثبيت 205,470 بايت مستخرج بلا wine (PE32 بلا علم DLL — مرشح واحد بالضبط) وUTF-16 «0.0.86» مؤكد مرتين · أصول المثبّت Premium بايت-مطابقة · GitHub Release v0.0.86 بالأصول الخمسة · Neon latestVersion=0.0.86 · الثلاثية 0.0.86 متزامنة.
+
+<details>
+<summary><b>تنزيل 0.0.86</b></summary>
+
+| الملف | الحجم | SHA-256 |
+|---|---|---|
+| [ASH-Premium-Setup-0.0.86.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.86/ASH-Premium-Setup-0.0.86.exe) | 122,101,487 بايت | `f59c7536bd2b18bac6e28655d0197f5d638a80d0ed04f6e9e61d5a6160e9289b` |
+| [ASH-Premium-0.0.86-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.86/ASH-Premium-0.0.86-Portable.exe) | 108,666,290 بايت | `337c8cfff3df188fc5d5239a6f86a0392fc6d2b3352603504adf0cc1f0b855b2` |
+| [ASH-Premium-Setup-0.0.86.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.86/ASH-Premium-Setup-0.0.86.exe.blockmap) | 128,271 بايت | — (قناة الاستئناف) |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.86/latest.yml) | 354 بايت | — (توقيع sha512 التحديثي) |
+| [SHA256SUMS](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.86/SHA256SUMS) | 193 بايت | — |
+
+</details>
 
 ---
 
