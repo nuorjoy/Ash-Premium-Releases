@@ -6,9 +6,28 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.89-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.90-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.90 (2026-12-18) — الجولة ٦٣: ترميم قنوات الترخيص والدعم من الجذر (توجيهات المالك + تدقيق هندسي)
+
+> ASH Premium 0.0.90 — الجولة ٦٣: **(A — P1 زر واتساب الرسمي كان ميتاً في التطبيق المُغلَّف):** الزر مرَّر رابط wa.me عبر قناة `ads:openLink` التي — بحُكم عقيدتها الصحيحة — لا تقبل إلا روابط لائحة الإعلانات الموقّعة حرفياً؛ رابط wa.me لا يمكن أن يكون فيها أبداً فكان النقر لا يفتح شيئاً بصمت. القناة المستقلة الجديدة `license:openWhatsApp` لا يقبل العارض فيها أي رابط إطلاقاً: العملية الأساسية تستمد الرقم من قنوات المالك المتحقَّقة من الخادم وتبني الرابط بنفسها عبر سياسة نقية واحدة (`support-links.ts` — أرقام ٧–١٥ حصراً ثم `https://wa.me` فقط، وأي قيمة أخرى لا تُفتح شيئاً)؛ الفشل يُعلَن برسالة قابلة للتنفيذ ولا يُبتلَع صمتاً، ومسار معاينة الويب يطبق نفس سياسة الأرقام حرفياً، وعقيدة إعلانات `ads:openLink` لم تُمَس بكلمة · **(B — خصوصية هاتف العميل):** طلب الدعم كان يستكمل حقل الهاتف الفارغ صمتاً من رقم التفعيل المحفوظ — الحقل يظهر فارغاً في الواجهة بينما تُرسَل التذكرة بالرقم القديم دون علم المستخدم. العقد الآن: فارغ يعني فارغاً — لا يُرسَل إلا ما كتبه المستخدم بيده (مُغطى باختبارات الحالات الثلاث) · **(C — «جاري التحميل» الأبدي في تبويب الترخيص):** قناة `license:status` تُرجع null عند رفض هوية المرسل، وكان null يُعامل كنجاح فتبقى الحالة فارغة وراية الفشل مطفأة — دوّار لا ينتهي. الآن أي استجابة ليست كائن حالة صالحاً = فشل صريح براية إعادة المحاولة، وزر التحديث من الخادم يحمل الحارس نفسه، والفشل الشبكي يبقي البيانات المخزنة معروضة كما هي · **(F — سد تسريب الملاحظة الداخلية P1):** ملاحظة الفريق كانت تعبر في تفاصيل حدث `support_updated` العام — يقرؤه كل صاحب `events.view` بما فيهم مسؤولو التراخيص والإعلانات. الحدث يوثّق التحويل وفاعله فقط؛ الملاحظة تبقى داخل لوحة الدعم لمن يملك صلاحيتها · **(G — ختم الإكمال الحقيقي resolvedAt):** إحصاء «المستكملة هذا الشهر» كان يقرأ `updatedAt` فكان أي تعديل لاحق (ملاحظة، إعادة فتح، إغلاق أرشيفي) يُحسب إكمالاً جديداً. العمود المستقل الجديد يُختم لحظة التحويل إلى «مستكملة»، تُصفّره إعادة الفتح، ويُختم من جديد عند إكمال ثانٍ — بترحيل آمن (عمود قابل للفراغ + تعبئة رجعية COALESCE(handledAt, updatedAt) للمستكملة القديمة حصراً + فهرس) طُبِّق فعلياً على قاعدة الإنتاج عبر channel_binding=require وتم التحقق من الاستعلام الحي · **(E — لوحة الدعم):** الطلب المُلغى لم يعد يطفئ حالة التحميل لطلبِه البديل (وميض الهياكل)، وقناة التذاكر العامة تكسب نافذة خَدْمَلة ٦٠ ثانية — إعادة المحاولة بعد فشل شبكي والطلب الأول وصل فعلاً تُعيد نفس الرقم المرجعي بدل تذكرة مزدوجة · **(H — صدق نصوص التواصل):** شاشة النجاح تقول «وصل طلبك إلى الإدارة» — طلبٌ وصل برقم متابعة، لا ادعاء دفع أو تجديد تم؛ مُدققة في القاموسين ومثبتة باختبار انحدار · **(تبويب الأمان):** نقاوة نصوص الجولة ٦٢ أُعيد فحصها — كل نص متبقٍ قابل للتنفيذ (تاريخ/خطوة استخدام/تحذير)، لا نص عديم قيمة · **التحقق:** سطح المكتب **2774/2747 → 2774/2747 (117 ملفاً، منها 27 اختبار جولة ٦٣ جديدة)** · الموقع **367/367 (منها 17 اختباراً)** · TypeScript صارم ×2 نظيف · ESLint صفر/صفر · `next build` نظيف · Setup **122,102,716 بايت** بشهادة sha512 مطابقة بايت-ببايت لlatest.yml مع تنزيل حي كامل مطابق (13.0 ثانية) وRange 206 على الblockmap · مفاتيح الجولة (القناة المستقلة + الحارس + السياسة + القاموسان + الحالات) مؤكدة داخل app.asar المُسلّم · مزيل التثبيت **205,468 بايت** بلا wine (PE32 Nullsoft) بسلسلة UTF-16 «0.0.90» مؤكدة مرتين و«0.0.89» غائبة · GitHub Release **v0.0.90 (id 488158239) بالأصول الخمسة** · Neon latestVersion=0.0.90 + downloadUrl الرسمي + ملاحظات الجولة · إنتاج Vercel حي بالتوكن المزوَّد (nuooro@gmail.com) · الثلاثية 0.0.90 متزامنة.
+
+<details>
+<summary><b>تنزيل 0.0.90</b></summary>
+
+| الملف | الحجم | SHA-256 |
+|---|---|---|
+| [ASH-Premium-Setup-0.0.90.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.90/ASH-Premium-Setup-0.0.90.exe) | 122,102,716 بايت | `ad61de5fa35a2ada9d798c7ec18ea964e61007c241691c5b46fdf8060f1b9e60` |
+| [ASH-Premium-0.0.90-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.90/ASH-Premium-0.0.90-Portable.exe) | 108,666,979 بايت | `ba0eab714b1fb988a97372bc7434aee036c88077b201a075d1662f8ef3d5ad94` |
+| [ASH-Premium-Setup-0.0.90.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.90/ASH-Premium-Setup-0.0.90.exe.blockmap) | 128,700 بايت | — (قناة الاستئناف) |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.90/latest.yml) | 354 بايت | — (توقيع sha512 التحديثي) |
+| [SHA256SUMS](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.90/SHA256SUMS) | 193 بايت | — (فحص ذاتي) |
+
+</details>
 
 ---
 
