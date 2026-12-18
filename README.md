@@ -6,9 +6,28 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.86-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.87-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.87 (2026-12-18) — الجولة ٦٠: ترجمة أسماء طرق الدفع الإنجليزية دقيقة وتامة + حقول الترجمة (الوحدات والألوان) + زر حفظ النقاط الاحترافي
+
+> ASH Premium 0.0.87 — الجولة ٦٠ (توجيهات المالك — وكيلان مستقلان مسحا كل حقول البيانات المعروضة في اللغتين): **(1) ترجمة أسماء طرق الدفع إلي الإنجليزية بشكل دقيق وتام:** قواعد ≤0.0.40 بُذرت قبل وجود حقل الاسم الإنجليزي أصلاً فكانت الواجهة الإنجليزية تعرض «بطاقة/تحويل بنكي» — الآن cleanPaymentMethods تستكمل دائماً اسم السكة الأساسية القياسي عند غيابه (cash→Cash · card→Card · bank→Bank Transfer)، ولا يمكن تفريغ اسم سكة أساسية أبداً (حارس seedEnRequired برسالة صريحة بالقاموسين)، وتبويب «الدفع» نفسه صار بلغة الواجهة: الاسم الأساسي عبر محلّل نقاط البيع والمستندات نفسه (paymentMethodLabel) والاسم الآخر شارة جانبية، وكل التوستات وaria وحوار الحذف بالتسمية المحلولة · **(2) حقول الترجمة — الوحدات:** الاسم الإنجليزي للأساسية مثبت في الكود (قطعة/علبة/كرتونة → Piece/Pack/Carton) + حقل settings.units.customEn للمخصصة مع تعقيم عند كل تحميل (لا يتيمة ولا أرقام) + محرر إنجليزي سطري في مدير الوحدات + محلّل العرض unitLabel في كل المواضع بما فيها ملصق الطباعة — العربية كما كانت حرفياً ولا ترجمة آلية لبيانات التاجر أبداً؛ ولوحة ألوان المتغيرات (مفردات التطبيق) باسم إنجليزي دقيق لكل لون مع النقطة تحلّ الاسمين ولاحقة الرامات (رام/RAM) بلغة التركيب · **(3) زر حفظ احترافي ودقيق جداً في تبويب «النقاط»:** انتهى التثبيت الصامت عند فقدان التركيز — عدّاد تغييرات حي ثنائي اللغة + تحقق سطري مظلّل أحمر لكل حقل + حفظ ذرّي واحد لكل القيم + زر استعادة المحفوظ + Enter يحفظ + صلاحية manage_settings تحرس الحقول والمفاتيح والحفظ؛ والمفاتيح الفورية تقرأ المثبّت فقط · **(4) إصلاح استباقي في الإنتاج:** رابط التنزيل في قاعدة Neon كان ما يزال يشير إلى أصل 0.0.86 — عميل 0.0.86 كان سيرى «يتوفر 0.0.87» ثم ينزّل القديم؛ حُدّث مع النسخة · **التحقق:** سطح المكتب **2661/2661 (114 ملفاً، منها 28 اختبار جولة ٦٠ جديدة)** · الموقع **334/334** · TypeScript صارم ×2 نظيف · ESLint صفر/صفر · Setup **122,103,853 بايت** بشهادة sha512 مطابقة بايت-ببايت لlatest.yml مع تنزيل حي كامل مطابق (11.5 ثانية) وRange 206 على الblockmap · 12/12 مفاتيح الجولة ٦٠ داخل app.asar المُسلّم · مزيل التثبيت 205,473 بايت بلا wine (PE32 Nullsoft) بسلسلة UTF-16 «0.0.87» مؤكدة مرتين · GitHub Release v0.0.87 بالأصول الخمسة · Neon latestVersion=0.0.87 + رابط التنزيل المصحح · إنتاج Vercel dpl_3jMgebpoNX1gJeJWBr45mVdM7mqn حي (الصفحة الرئيسية 0.0.87 وapi/download يحيل إلى الأصل الموقّع) · الثلاثية 0.0.87 متزامنة.
+
+<details>
+<summary><b>تنزيل 0.0.87</b></summary>
+
+| الملف | الحجم | SHA-256 |
+|---|---|---|
+| [ASH-Premium-Setup-0.0.87.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.87/ASH-Premium-Setup-0.0.87.exe) | 122,103,853 بايت | `ef4c837754e3775514693a0c25539cd0aea5f58fe9e9273c412899e9f240eb9b` |
+| [ASH-Premium-0.0.87-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.87/ASH-Premium-0.0.87-Portable.exe) | 112,385,783 بايت | `e7adb1acb3068d8d31d7aef7ed4b37b30029103b89ff50aab6101b8f59f25f23` |
+| [ASH-Premium-Setup-0.0.87.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.87/ASH-Premium-Setup-0.0.87.exe.blockmap) | 128,764 بايت | — (قناة الاستئناف) |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.87/latest.yml) | 354 بايت | — (توقيع sha512 التحديثي) |
+| [SHA256SUMS](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.87/SHA256SUMS) | 193 بايت | — |
+
+</details>
 
 ---
 
