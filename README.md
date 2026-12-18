@@ -6,9 +6,28 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.88-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.89-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.89 (2026-12-18) — الجولة ٦٢: نقاوة نصوص تبويب الأمان (طلب المالك) + إصلاحان جذريان P1 + دقة لوحة التحكم
+
+> ASH Premium 0.0.89 — الجولة ٦٢ (توجيه المالك «كل نص ذات فائدة وقيمة حقيقية» + ثلاثة وكلاء تدقيق مستقلين: الشاشات والمخزن / أمن Electron والترخيص / الموقع ولوحة التحكم): **(1) نقاوة نصوص تبويب الأمان:** حذف سبعة نصوص/تلميحات عديمة القيمة من القاموسين معاً — حاشيتا بطاقتي السياسات وتغيير الرمز (كانتا تعيدان سرد الحقول المرئية) · تلميح القفل التلقائي (إعادة شرح للعنوان + دعاية «مثالي للمحلات») · صندوق Argon2id الأخضر كاملاً (مواصفات تقنية بلا قرار) · بطاقة «أثر البيانات المحلية» — والنصوص المتبقية نقية قابلة للتنفيذ: «آخر تغيير لرمزك: {التاريخ}» (تدقيق) · «الاستخدام من شاشة القفل: معرف الدخول + المفتاح + رمز جديد» (خطوة الاستخدام قبل أن يُقفل المستخدم خارجاً) · «الاستبدال يُبطل المفتاح القديم فوراً» (تحذير بلا إعادة سرد الزر المجاور) — الهوية البصرية بلا أي مساس · **(2) P1 — منتج بمتغير له SKU خاص كان غير قابل للتحرير نهائياً:** skuTaken لم تكن تستثني المتغير نفسه (بعكس barcodeTaken الشقيقة) فكانت كل إعادة تحقق (زر التفعيل/الإيقاف، حفظ التحرير، تحرير المتغير) تصطدم بـ«SKU مستخدم من قبل: {رمزه هو نفسه}» وترفض — الآن exceptVariantId من كل المسارات + فحص جديد لتكرار SKU بين متغيرين داخل نفس الحفظة (توأم فحص الباركود) · **(3) P1 — إلغاء التفعيل كان يمسح الترخيص المحلي على خطأ عابر:** TIMEOUT/5xx/404/غير-JSON كانت تسقط كلها في token_invalid فيمسح الترخيص المحلي بينما الخادم لم يُصدر قراراً (المقعد يبقى محجوزاً → DEVICE_LIMIT على الجهاز الجديد، وإعادة المحاولة التلقائية كانت تمسح بلا فعل من المستخدم) — الآن العابر مؤقت يُعاد تلقائياً ولا يُمسح شيء (نفس تصنيف WEB-7) وdeleteAccount كذلك · **(4) دقة الشاشات:** «آخر ٧/٣٠ يوماً» على المرتجعات أيام تقويمية شاملة اليوم (مطابقة للمبيعات والتقارير — كانت نافذة متدحرجة فالإجماليات تختلف لنفس اليوم) · المخزون الافتتاحي معطّل مع أي صف متغير (إيقافها كلها كان يترك الحقل مفتوحاً فيُكتب 50 ويُحفظ 0 صمتاً) · **(5) لوحة التحكم:** إنشاء التراخيص يرفض الحاضر الفاسد فعلاً (فحوص 400 الثلاثة كانت كوداً ميتاً — count:60 كانت تصدر نسخة واحدة بجهاز واحد مع «تم») · لا إشعار «تعذر الاتصال» كاذباً عند تغيير الفلاتر أثناء تحميل (التراخيص/السجل/الدعم) · سقف رصيف الإعلانات (64) يركب الترتيب الحتمي (weight desc, createdAt asc) — فوق 64 إعلاناً فاعلاً كان الاختيار اعتباطياً فيصمت إعلان جديد عن الأسطول · أنواع 2FA الخمسة دخلت كتالوج تصفية السجل · **التحقق:** سطح المكتب **2747/2747 (116 ملفاً، منها 54 اختبار جولة ٦٢ جديدة)** · الموقع **350/350 (منها 9 اختبارات)** · TypeScript صارم ×2 نظيف · ESLint صفر/صفر · Setup **122,102,961 بايت** بشهادة sha512 مطابقة بايت-ببايت لlatest.yml مع تنزيل حي كامل مطابق (13.8 ثانية) وRange 206 على الblockmap · 10/10 مفاتيح الجولة داخل app.asar المُسلّم و11/11 مفتاحاً محذوفاً غائب عنه + سلّم تصنيف الإلغاء مؤكد داخل main.cjs المُصغّر · مزيل التثبيت 205,470 بايت بلا wine (PE32 Nullsoft) بسلسلة UTF-16 «0.0.89» مؤكدة مرتين · GitHub Release v0.0.89 بالأصول الخمسة · Neon latestVersion=0.0.89 + ملاحظات الجولة · إنتاج Vercel dpl_BqYhm3E6hnnr8EB4mqFtL58KehCX حي بالتوكن المزوَّد (nuooro@gmail.com) — الصفحة الرئيسية 0.0.89 ×8 وapi/latest يخدم 0.0.89 لعملاء 0.0.88 وapi/download يحيل إلى الأصل الموقّع 0.0.89 · الثلاثية 0.0.89 متزامنة.
+
+<details>
+<summary><b>تنزيل 0.0.89</b></summary>
+
+| الملف | الحجم | SHA-256 |
+|---|---|---|
+| [ASH-Premium-Setup-0.0.89.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.89/ASH-Premium-Setup-0.0.89.exe) | 122,102,961 بايت | `6b4d09dd4e03e3903b6c0d8e0947beeb8eb470d95efbaf220fb7b895e3051619` |
+| [ASH-Premium-0.0.89-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.89/ASH-Premium-0.0.89-Portable.exe) | 108,665,526 بايت | `b3248c55834ffd6903546437f24ae9dc7eb1cee73ce3a852cbb5291081650194` |
+| [ASH-Premium-Setup-0.0.89.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.89/ASH-Premium-Setup-0.0.89.exe.blockmap) | 128,647 بايت | — (قناة الاستئناف) |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.89/latest.yml) | 354 بايت | — (توقيع sha512 التحديثي) |
+| [SHA256SUMS](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.89/SHA256SUMS) | 193 بايت | — |
+
+</details>
 
 ---
 
