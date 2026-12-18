@@ -6,9 +6,28 @@
 
 **ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.87-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.88-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## الإصدار 0.0.88 (2026-12-18) — الجولة ٦١: تدقيق هندسي متعدد المسارات — إصلاح استرداد فواتير استبدال النقاط + أمان لوحة التحكم
+
+> ASH Premium 0.0.88 — الجولة ٦١ (ثلاثة وكلاء تدقيق مستقلين: مسارات الجولة ٦٠ + المخزن والشاشات + أمن Electron والموقع، ثم إصلاح متدرّج بالأولويات): **(1) P1 مالي — إرجاع فاتورة استبدال نقاط لم يعد يعوّض العميل مرتين:** المدفوع المخزّن يشمل قيمة النقاط المستبدلة (منذ 0.0.85) لكن هذا الجزء لم يدخل الصندوق قط — المرتجع كان يردّها نقداً «وأيضاً» يستعيد النقاط نفسها (خسارة نقدية مباشرة = قيمة النقاط في كل إرجاع كامل + جرد وردية فاسد)؛ قاعدة «المدفوع نقداً» تستثنيها في الدفتر وفي معاينة حوار الإرجاع، والفواتير القديمة بايت-ببايت كما كانت · **(2) التركيب الجديد والتحديث التلقائي:** العلامة الوحيدة لـ0.0.80 كانت تقرأ القيمة فقط فكانت كل تركيبة جديدة تُطفئ التحديث تلقائياً عند أول إقلاع (تُلغي توجيه الجولة ٥٧ بصمت) — الآن التقليب يتطلب ملفاً صريحاً قال true (تركيب 0.0.72–0.0.79 وحده) · **(3) أمان لوحة التحكم:** تسجيل العوامل الثانية (تفعيل TOTP + تسجيل مفتاح المرور) يتطلب كلمة المرور الحالية — جلسة مختطفة وحدها لم تعد تكفي لتسجيل عامل يبقى بعد تغيير كلمة المرور؛ والخطأ المطبعي في كلمة المرور صار 403 برسالة صادقة (كان 401 يخرج المدير من اللوحة كلها)؛ وسياق WebAuthn لا يثق بترويسات التمرير إلا خلف وكيل موثوق (نفس بوابة clientIp) · **(4) دقة العرض والبيانات:** الوحدة بلغة الواجهة في المواضع التسعة المتبقية (بطاقة تفاصيل المنتج ×7 + شارة البحث الشامل + توست التسوية) · الملاحظات المولّدة تلقائياً («مرتجع من إيصال #»/«تحويل من عرض #») بلغة الواجهة عرضاً وطباعة (عقيدة عميل نقدي — المخزّن كما هو حرفياً) · دونات طرق الدفع تستعيد عقد مجموعها بسكة النقاط الرابعة (تظهر فقط عند وجود استبدال) · فاتورة A4/PDF تعرض سكة النقاط المستبدلة (تكافؤ الإيصال والمعاينة) · معدل استبدال النقاط يُحفظ أثناء الإيقاف (إسقاطه كان يعيده لبذرة ١٠٠ عند التفعيل) · قصّ السقوف عند تحليل معدلات النقاط (شريط الحفظ يستقر بعد الحفظ) · «تغيير واحد غير محفوظ واحد» أُصلحت · سقف الكميات المشترك QTY_MAX على كل حدود الإدخال · **التحقق:** سطح المكتب **2693/2693 (115 ملفاً، منها 32 اختبار جولة ٦١ جديدة)** · الموقع **341/341 (منها 7 اختبارات جولة ٦١)** · TypeScript صارم ×2 نظيف · ESLint صفر/صفر · Setup **122,104,255 بايت** بشهادة sha512 مطابقة بايت-ببايت لlatest.yml مع تنزيل حي كامل مطابق (13.4 ثانية) وRange 206 على الblockmap · 13/13 مفاتيح الجولة ٦١ داخل app.asar المُسلّم · مزيل التثبيت 205,470 بايت بلا wine (PE32 Nullsoft) بسلسلة UTF-16 «0.0.88» مؤكدة مرتين · GitHub Release v0.0.88 بالأصول الخمسة · Neon latestVersion=0.0.88 + ملاحظات الجولة · إنتاج Vercel dpl_2dQSfseKUcjpQvxUaB1sjgTR5RVb حي (الصفحة الرئيسية 0.0.88 ×8 وapi/latest يخدم 0.0.88 وapi/download يحيل إلى الأصل الموقّع 0.0.88) · الثلاثية 0.0.88 متزامنة.
+
+<details>
+<summary><b>تنزيل 0.0.88</b></summary>
+
+| الملف | الحجم | SHA-256 |
+|---|---|---|
+| [ASH-Premium-Setup-0.0.88.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.88/ASH-Premium-Setup-0.0.88.exe) | 122,104,255 بايت | `dde3c7ceb65a843d156ddc1ab99d7d715f5648c332d7cb917db909822bd45d5c` |
+| [ASH-Premium-0.0.88-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.88/ASH-Premium-0.0.88-Portable.exe) | 108,661,551 بايت | `e4fba545071045e66b41a0aa5cbb4cb33f99a3ccbc4141d52f0282e0c9717578` |
+| [ASH-Premium-Setup-0.0.88.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.88/ASH-Premium-Setup-0.0.88.exe.blockmap) | 128,622 بايت | — (قناة الاستئناف) |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.88/latest.yml) | 354 بايت | — (توقيع sha512 التحديثي) |
+| [SHA256SUMS](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.88/SHA256SUMS) | 193 بايت | — |
+
+</details>
 
 ---
 
