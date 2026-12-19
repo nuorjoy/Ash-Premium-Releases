@@ -8,11 +8,35 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.94-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.95-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
 ---
+
+## THIQON 0.0.95 — الجولة ٦٨ (الجلسة تنجو من الاستعادة + تصحيح محاذاة عنوان الثلاثية بالقياس الفعلي + إصلاحات رحلة النسخ الاحتياطي + ترميم قفل التثبيت)
+
+**توجيه المالك:** التطبيق كان يسجّل الخروج تماماً بعد استعادة نسخة احتياطية — عولج من الجذر: الجلسة تبقى قائمة عندما يكون المستخدم الحالي نفسه (نفس المعرف) موجوداً ونشطاً في الحسابات المستعادة، والكائن يُعاد تحميله من النسخة نفسها (الدور/الصلاحيات/PIN من النسخة — لا لقطة قديمة)؛ الغائب أو المعطّل → الخروج الكامل كما كان. مع وكيل تدقيق متكامل لرحلة النسخ الاحتياطي كتجربة مستخدم أصل على الإطلاقات المؤكدة، وتصحيح محاذاة عنوان الثلاثية (نقدي/آجل/مختلط) بقياس متصفح Chromium فعلي.
+
+- **الجلسة تنجو من الاستعادة (توجيه المالك):** نفس المعرف نشط في النسخة → بلا خروج ولا قفل، بصلاحيات النسخة المُعاد تحميلها — والمسار الشائع كله ينجو (مستعيد بلا manage_users تُبقى حساباته الحالية فتحتويه بالضرورة)، وحدود الحماية كما كانت حرفياً: لا استعادة بلا هوية مثبتة وبوابات البنية والعدادات وسلسلة المخزون بلا تغيير
+- **تصحيح محاذاة عنوان الثلاثية بالقياس الفعلي:** الجولة ٦٧ وضعت moneyAlign() على العنوان (نص لغة الواجهة بلا dir) فحلّ text-end على وثيقة RTL إلى أقصى اليسار عكس التوجيه — العقيدة المزدوجة النهائية: نص الواجهة = text-start (أقصى اليمين بالعربية/أقصى اليسار بالإنجليزية، صفر تغيير إنجليزي)، والمبلغ الرقمي dir="ltr" = moneyAlign() — الحافة نفسها للعنوان والمبلغ في اللغتين؛ نفس الجذر صُحح في: اسم «أكثر صنف مبيعاً» · صف التباين · الساعة الرقمية · عمود «المتبقي» في الضمان
+- **رحلة النسخ الاحتياطي (وكيل تدقيق متكامل):** مسح السلات الموقوفة مع تبديل الدفتر (سلة الدفتر القديم لا موضع صحيح لها فوق الدفتر المستعاد) · إعادة تسليح مؤقّت النسخ التلقائي من الإعدادات المستعادة داخل importDb (بلا كتابة قبل مضي المدة من آخر نسخة) · نتيجة flushPendingSave لم تعد تُهمَل قبل إعادة بذر مرآة مفاتيح الدخول (فشل صريح بدل نجاح كاذب يخسر المفاتيح) · راية الدفتر التالف تعرض نتيجة الاستعادة بتوست صريح وتظهر فوق معالج أول تشغيل عند التلف الكلي (وزرها يظهر فقط مع جلسة قائمة) · أزرار النسخ/الاستعادة تُقيّد بصلاحية backup في الواجهة والرمز يُمسح عند كل فتح/إغلاق للحوار · تصحيح نصين (السجل الحالي · not a THIQON backup)
+- **ترميم قفل التثبيت (خطأ الجولة ٦٦):** package.json كان يقيد eslint@9.17.5 — إصدار غير موجود في السجل إطلاقاً (بعد 9.17.0 تأتي 9.18.0) بينما القفل يحمل 9.39.5 المثبتة فعلياً — كل npm ci نظيف كان يعلق في حل لا ينتهي؛ أُعيد القيد إلى 9.39.5 والتثبيت النظيف عاد 10 ثوانٍ
+- الأرقام: سطح المكتب **٢٩٦٧/٢٩٦٧** (125 ملفاً · منها 23 اختبار الجولة 68) · الموقع **٣٩٨/٣٩٨** · TypeScript ×2 · ESLint ×2 · بناء الإنتاج نظيف للطرفين · Setup **124,320,589 بايت** sha512 مطابق بايت-ببايت لlatest.yml · ١٠/١٠ مفاتيح الجولة داخل app.asar (النمط القديم غائب) · مزيل التثبيت PE32 Nullsoft بسلسلة UTF-16 «0.0.95» مؤكدة
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.0.95.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.95/THIQON-Setup-0.0.95.exe) | 119 MB |
+| [THIQON-Setup-0.0.95.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.95/THIQON-Setup-0.0.95.exe.blockmap) | 128 KB |
+| [THIQON-0.0.95-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.95/THIQON-0.0.95-Portable.exe) | 105 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.95/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.95/SHA256SUMS.txt) | 183 B |
+
+**SHA256**
+```
+fa29f3ffb5f43a0be372eeb34972cc3a4cc39f4c0aedb402f3b9faa5b9ef5f5b  THIQON-0.0.95-Portable.exe
+3db17ff3ee12ae150a3434ce54520edc557605a8d481d066878651bb144c5b10  THIQON-Setup-0.0.95.exe
+```
 
 ## THIQON 0.0.94 — الجولة ٦٧ (توجيهات المالك الأربعة: محاذاة حافة البداية للورديات · نقاء الضمان · بوابة اللغة الافتراضية · الأيقونات في كل مكان)
 
