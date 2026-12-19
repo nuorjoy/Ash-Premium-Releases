@@ -8,11 +8,35 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.93-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.94-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
 ---
+
+## THIQON 0.0.94 — الجولة ٦٧ (توجيهات المالك الأربعة: محاذاة حافة البداية للورديات · نقاء الضمان · بوابة اللغة الافتراضية · الأيقونات في كل مكان)
+
+**توجيهات المالك الأربعة** — محاذاة حافة البداية لثلاثية طرق الدفع في الورديات (عربي/إنجليزي) · نقاء شاشة الضمان (كل جملة تعني قراراً) · بوابة اللغة الافتراضية عند أول فتح مع حقول معالج الإعداد الأول بلغة الواجهة بدقة · الأيقونات الرسمية في كل مكان (favicon احترافي + علامات صفحات الموقع + شريط عنوان أيقونة فقط) — بتنفيذ جراحي بنمط العقود القائمة.
+
+- **ثلاثية طرق الدفع في الورديات تحتضن حافة البداية** (توجيه المالك — العناوين والمبالغ): كتلة النص تتصدر البطاقة بmoneyAlign على السطرين معاً — أقصى اليمين بالعربية وأقصى اليسار بالإنجليزية مع بقاء dir="ltr" على المبلغ، ورقاقة الأيقونة للحافة المقابلة بنغمات شارات مبيعات الوردية نفسها: نقدي ذهبي · آجل أحمر · مختلط معلوماتي (CHIP_TONE)
+- **نقاء شاشة الضمان — كل جملة تعني قراراً** (توجيه المالك): حذف الجمل المكررة بجوار شارة الحالة والحاشية التعليمية من حوار المطالبة واختصار الشرح التربوي في الحالات الفارغة إلى سطر واحد وتقصير الحقول الإرشادية — أربعة مفاتيح حُذفت كلياً وعشرة اختُصرت بتعادل عربي/إنجليزي 92=92
+- **بوابة اللغة الافتراضية عند أول فتح** (توجيه المالك): بطاقتا العربية/English فوق كل شيء (z-[120]) تُعرضان قبل شاشة الإقلاع نفسها — بلا إغلاق دون اختيار (لا زر إغلاق ولا ESC)، والاختيار موثّق في جسر التفضيلات الدائم (thiqon.lang) فلا تعود البوابة أبداً؛ وكل ما بعدها (المقدمة → التفعيل → معالج الإعداد الأول → شاشة القفل) بلغة المستخدم بدقة، وحقول المعالج صارت بلغة الواجهة (الدولة/العملة/المنطقة عبر isRTL)
+- **الأيقونات في كل مكان** (توجيه المالك): favicon احترافي متعدد الأحجام من خط الأنابيب الرسمي (16/24/32 رمز معاد التركيب + 48 البلاطة الكاملة — 10,177 بايت) وحذف icon-512.png الميت (−299,179 بايت من asar) · علامات صفحات الموقع هي الشعار الرسمي: BrandMark في الصفحة الرئيسية ودخول المشرف ولوحة المشرف عبر mark-96/mark-192 · شريط عنوان التطبيق أيقونة فقط (الاسم في عنوان النافذة وتلميح المرور يعرض THIQON)
+- الأرقام: سطح المكتب **٢٩٤٤/٢٩٤٤** (١٢٤ ملفاً · منها ٥٩ اختبار جولة ٦٧: ورديات ١٦ · ضمان ١٥ · بوابة اللغة ١٩ · أيقونات ٩) · الموقع **٣٩٨/٣٩٨** (٢٦ ملفاً) · TypeScript ×2 · ESLint ×2 · next build نظيف · Setup **124,320,497 بايت** sha512 مطابق بايت-ببايت لlatest.yml · ٤/٤ مفاتيح الجولة داخل app.asar
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.0.94.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.94/THIQON-Setup-0.0.94.exe) | 118 MB |
+| [THIQON-Setup-0.0.94.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.94/THIQON-Setup-0.0.94.exe.blockmap) | 129 KB |
+| [THIQON-0.0.94-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.94/THIQON-0.0.94-Portable.exe) | 105 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.94/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.94/SHA256SUMS.txt) | 183 B |
+
+**SHA256**
+```
+be0605fe47a49d13d6ab5e350e3c6a8c2f7f763d540198366f08860a511371dc  THIQON-0.0.94-Portable.exe
+9ed5fcc19e5ace9011bdf638f2ea57417095738d09fb6fc87b76619b6bf12f4e  THIQON-Setup-0.0.94.exe
+```
 
 ## THIQON 0.0.93 — الجولة ٦٦ (إعادة تسمية شاملة + إعدادات أول تفعيل دقيقة)
 
