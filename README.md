@@ -8,9 +8,38 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.98-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.100-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## THIQON 0.0.100 — الجولة ٧٣ (عقد «عدم الإظهار» الكامل للجولة التعريفية · تفضيلات بلا نجاح زائف · راحة بصرية ثانية للجولة · أسطح أخطاء الموقع بلا روابط اللوحة · أسئلة Premium الحاسمة)
+
+**توجيه المالك:** الجولة التعريفية كانت تُخفى بقيمة راكدة لا تُحذف عند إلغاء التحديد، والتفضيلات كانت تعلن نجاحاً زائفاً يبتلع فشل الحفظ — عولجا من الجذر بعقد «عدم الإظهار» الكامل عبر وحدة نقية قابلة للاختبار ونتيجة بوليانية صادقة من الكتابة الذرية، مع راحة بصرية ثانية داخل الهوية المتجمدة، وأسطح أخطاء عامة للموقع بلا أي روابط إلى لوحة التحكم، وأسئلة شائعة مثبَّتة من سلوك النظام الفعلي — دون أي تغيير للألوان أو نمط التصميم أو المقدمة السينمائية.
+
+- **عقد «عدم الإظهار» الكامل للجولة التعريفية:** إلغاء التحديد يحذف العلامة الدائمة السابقة (لا قيمة راكدة تخفي الجولة؛ تعود تلقائياً في الإقلاع التالي)، والتحديد يكتبها — عبر الوحدة النقية `src/lib/tour.ts` القابلة للاختبار
+- **لا نجاح زائف في التفضيلات:** `prefSet`/`prefRemove` تعيدان نتيجة بوليانية صادقة من العملية الأساسية (الكتابة الذرية) عبر الجسر، وذاكرة الجلسة لا تُمس في وضع الجسر، والعملية الأساسية تُلغي حالة الجلسة الشبحية عند فشل الحفظ — والجولة تعلن فشل الحفظ بتوست صريح
+- **غلاف الجولة:** عملة العلامة الرسمية mark-96 بدل حرف «A» المتخلّف من عهد ASH
+- **راحة بصرية ثانية للجولة (داخل الهوية المتجمدة):** لمعان الكلمة لمسة واحدة هادئة تستهلّ ثم تستقر (`tour-wordmark`) بدل الحلقة اللانهائية، ستارة 68%، ظل 0.55، وهج تحوم 0.45، و`prefers-reduced-motion` مدعوم — المقدمة السينمائية كما هي حرفياً
+- **أسطح الأخطاء العامة للموقع بلا أي روابط إلى لوحة التحكم:** 404 الجذر حُذف منها رابط تسجيل دخول المشرفين، و401 لم تعد تعلن بوابة اللوحة — مع رقائق قنوات التواصل الرسمية (نفس نمط الفوتر) على 404/401/500 الحدود والصفحة الجذرية الاحتياطية
+- **أسئلة شائعة Premium:** ٩ أسئلة حاسمة مثبَّتة من سلوك النظام الفعلي (الملكية والانتهاء، انقطاع الكهرباء، العمل بلا إنترنت، الصلاحيات، الأجهزة، النسخ الاحتياطي، العتاد والضريبة، الخطط، التجربة) بدل ١٤ سؤالاً قديماً
+- الأرقام: سطح المكتب **3026/3026** (128 ملفاً) + TypeScript صارم ×2 · ESLint ×2 · الموقع **485/485** (29 ملفاً) + tsc · ESLint · next build نظيف · Setup **121,272,212 بايت** بشهادة sha512 مطابقة حرفياً لlatest.yml (8LHc2QQ718+/47+RSs9E2m1rDQfPEuhNPeFMGsdBGV0HUa0+zAPh5dToa/YBQhfiNlBbUD4wfleTDP99dufBpw==)
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.0.100.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.100/THIQON-Setup-0.0.100.exe) | 116 MB |
+| [THIQON-Setup-0.0.100.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.100/THIQON-Setup-0.0.100.exe.blockmap) | 125 KB |
+| [THIQON-0.0.100-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.100/THIQON-0.0.100-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.100/latest.yml) | 347 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.100/SHA256SUMS.txt) | 185 B |
+
+**فحوص التحقق (SHA-256):**
+
+```
+78533c513e287cc6352bb8a2388f3ee86161e08d15b785400ca9cb6693b0bdbd  THIQON-Setup-0.0.100.exe
+a0cf2197097e2ceb3a4849b2ece639da1db8f960a6c50575303a5af44463366e  THIQON-0.0.100-Portable.exe
+```
 
 ---
 
