@@ -8,9 +8,40 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.96-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.97-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+---
+
+## THIQON 0.0.97 — الجولة ٧٠ (مراجعة هندسية شاملة بثلاث وكالات متوازية + دقة الأيقونات والفافيكون + تنظيف النصوص)
+
+**توجيه المالك:** مراجعة هندسية شاملة تكتشف الأخطاء والثغرات والتكرار والتعقيد ونقاط الضعف، مع تحديث أيقونات صفحة الهبوط ولوحة التحكم بطريقة احترافية + دقة الفافيكون، وحذف النصوص والتلميحات غير المفيدة بدقة عالية — كل ذلك دون أي تغيير للألوان أو نمط التصميم.
+
+- **ثلاث وكالات تدقيق متوازية** (لوحة الإدارة كاملة · مسارات API الخمسون ومكتباتها · صفحة الهبوط بقياس بناء إنتاجي حي) ثم إصلاح متدرّج بأصغر تغيير آمن — 40 اختبار انحدار جديداً شُغِّل فعلياً
+- **(P2) بطاقة «حالة الخدمات»** كانت تعلّق هيكلاً عظمياً أبدياً لأي دور بلا صلاحية الإعدادات (الدعم ومكتب التراخيص — الأدوار غير المالكية الأشهر) — النظرة العامة كانت تُسلّم البيانات نفسها منذ 0.0.23 فحُذف الطلب المنفصل وأصبح الحجب إفصاحاً صريحاً بدل هياكل لا تنتهي
+- **(P2 — أمن) توكيد مفتاح المرور الواحد** كان يمكن أن يصدر جلستين متزامنتين (نفس سباق TOTP المغلق في 0.0.92) — الكتابة الآن شرطية ذرّية بفحص عدد الصفوف مع توافق كامل للمفاتيح عديمة العدّاد
+- **(P2) بطاقات العدادات في الهبوط** كانت تعرض أصفاراً مضللة لزوار حقيقيين أثناء انقطاع قاعدة البيانات (فرق «—» الصادق كان كوداً ميتاً) — الآن الفشل يعرض الشرطة الصادقة مع كاش سلبي
+- **(P2 — دقة الفافيكون) حزمة المالك هي أيقونة التبويب الوحيدة:** حُذف مدخل اللوك-أب الأفقي القديم (162KB) من metadata — ICO الحزمة بسبعة مقاسات (بايت-مطابق لملف المالك بشهادة sha256) هو الأيقونة الوحيدة للمتصفح
+- **اتساق استعارات الأيقونات:** حجب الجهاز = Ban (استعارة الحجب القياسية مثل إلغاء الترخيص) وفك الحجب = Undo2 (الاستعادة) — وتوحيد زر تحديث قائمة الإعلانات مع كل أزرار التحديث
+- **تنظيف النصوص بدقة عالية:** مصطلحات تقنية من خطوة التحميل · العبارة الإنجليزية الزخرفية من الشريط السفلي · النصوص المكررة في حوارات التحليل والإعلانات — دون المساس بأي نص تسويقي قيّم
+- **عشر مجموعات إصلاحات P3:** حراس إلغاء التحميل · مسار الحافظة الموحد · رسائل أخطاء صادقة · مغلف INTERNAL لخمس معالجات · طبقة تحديد المعدل المشتركة · Toaster في لوحة الإدارة وحدها (أخفّ 11KB من الهبوط) · مصدر واحد للحالة والتواريخ · سلامة HTML · إصلاحات وصول أربعة
+- الأرقام: سطح المكتب **٢٩٨٠/٢٩٨٠** (126 ملفاً — لا تغيير منطقي) · الموقع **٤٣٨/٤٣٨** (27 ملفاً · منها 40 اختبار الجولة) · TypeScript صارم ×2 · ESLint ×2 · Setup sha512 مطابق بايت-ببايت لlatest.yml
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.0.97.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.97/THIQON-Setup-0.0.97.exe) | 115 MB |
+| [THIQON-Setup-0.0.97.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.97/THIQON-Setup-0.0.97.exe.blockmap) | 125 KB |
+| [THIQON-0.0.97-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.97/THIQON-0.0.97-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.97/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.97/SHA256SUMS.txt) | 183 B |
+
+**فحوص التحقق (SHA-256):**
+
+```
+0bd60c6d8b75d291e293256b8ceadec562e07b21dd77570ad06c8b67e91e014b  THIQON-Setup-0.0.97.exe
+790dbdb5f713f3453b0eccfcc13abcb8628194a97371383473c33423fb3cb2d9  THIQON-0.0.97-Portable.exe
+```
 
 ---
 
