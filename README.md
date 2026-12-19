@@ -1,16 +1,44 @@
 <div dir="rtl">
 
-# ASH Premium — الإصدارات الرسمية لويندوز
+# THIQON — الإصدارات الرسمية لويندوز
+
+> **إعادة تسمية (0.0.93):** «ASH Premium» أصبح **THIQON** — الأصول التاريخية أدناه (ASH-Premium-Setup ≤0.0.92) تبقى كما هي للأرشيف والتحديثات التلقائية للأسطول القائم.
 
 <div dir="ltr" align="center">
 
-**ASH Premium** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
+**THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.92-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.93-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
 ---
+
+## THIQON 0.0.93 — الجولة ٦٦ (إعادة تسمية شاملة + إعدادات أول تفعيل دقيقة)
+
+**«ASH Premium» أصبح THIQON** — إعادة تسمية احترافية متكاملة بهوية جديدة كاملة مع استمرارية تامة للبيانات والتراخيص والتحديثات التلقائية للأسطول القائم (appId محفوظ → ترقية موضعية لا تثبيت جانبي · بادئة أكواد التفعيل ASH- كما هي · هوية التشفير iss/aud/kid كما هي · السجل الآلي للأجهزة كما هو).
+
+- **الأيقونة الرسمية المرفقة من المالك في كل مكان** — مونوغرام V/T الذهبي على الزمرد من ملف واحد عبر خط أنابيب توليد واحد: المثبّت والتنفيذي وأيقونات النوافذ والعارض والموقع وبطاقة المشاركة و١٠ متغيرات إدارية، بتجميد هوية معاد تأسيسه
+- **نص مرور المؤشر الجديد**: «THIQON — نظام إدارة الأعمال المتكامل» — قصير واحترافي
+- **استمرارية البيانات**: مجلد البيانات ومجلد النسخ الاحتياطية يُنقلان تلقائياً للأسماء الجديدة، ومفاتيح التفضيلات تُرحَّل قيمها، وأسماء النسخ القديمة تبقى مقروءة وإدارية للأبد
+- **إعدادات دقيقة جداً عند أول تفعيل** (طلب المالك): الدولة · العملة الافتراضية · الضريبة · الرقم الضريبي · السجل التجاري — في نفس الالتزام الذرّي لحساب المدير بتحقق فاشل-مغلق وحرس عملة
+- **تنظيف المستودعات**: حذف الملفات الميتة والتقارير المتجاوَزة (طلب المالك)
+- الموقع: نشر إنتاجي جديد بخدمة **التسجيل الذاتي للإصدار** — النشر يسجّل ما يحمله تلقائياً (رتيباً تصاعدياً)
+- الأرقام: سطح المكتب **٢٨٨٥/٢٨٨٥** (١٢٠ ملفاً · منها ٢٧ اختبار جولة ٦٦) · الموقع **٣٨٨/٣٨٨** (+١٠ تسجيل ذاتي) · TypeScript ×3 · ESLint ×2 · sha512 داخل latest.yml مطابق بايت-ببايت
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.0.93.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.93/THIQON-Setup-0.0.93.exe) | 119 MB |
+| [THIQON-Setup-0.0.93.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.93/THIQON-Setup-0.0.93.exe.blockmap) | 129 KB |
+| [THIQON-0.0.93-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.93/THIQON-0.0.93-Portable.exe) | 105 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.93/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.93/SHA256SUMS.txt) | 193 B |
+
+**SHA256**
+```
+db18ffee71086dc85ce75955035024e71f94fa7ac6d87111295990085506d745  THIQON-0.0.93-Portable.exe
+f4ba755148347dd9ac678651f685f495dda8aec7beccc9cce8f9ca91ec82fb6e  THIQON-Setup-0.0.93.exe
+```
 
 ## الإصدار 0.0.92 (2026-12-18) — الجولة ٦٥: تدقيق عميق سداسي المسارات (شاشات البيع والوردية · الشراء والمخزون والموردون · المنتجات والمستخدمون والعملاء · الإعدادات · إلكترون · الموقع)
 
