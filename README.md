@@ -8,11 +8,36 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.95-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.96-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
 ---
+
+## THIQON 0.0.96 — الجولة ٦٩ (حزمة أيقونات المالك في كل مكان — حذف جميع الأيقونات القديمة واستبدالها بالحزمة المرفقة)
+
+**توجيه المالك:** «احذف جميع الأيقونات واستبدلهم بحزمة الأيقونات المرفقة في الملف هذا» — حزمة favicon_package.zip المرفوعة (favicon.ico بسبعة مقاسات + PNG من 16 إلى 512) أصبحت المصدر الوحيد لكل أيقونة في المستودع بلا أي إعادة تركيب، ومحرك الرسم الإجرائي القديم حُذف كاملاً.
+
+- **الحزمة بالبايت مع بيّنة:** ملفات المالك التسعة محفوظة في scripts/assets/favicon-package/ مع MANIFEST.sha256 يقفل كل ملف ببصمة — كل توليد لاحق يتحقق من الحزمة قبل لمس أي ملف فلا يمكن أن تنحرف الأيقونات المشحونة عن فنّ المالك
+- **ملفات ICO الثلاثة = ملف حزمة المالك نفسه بالبايت** (favicon المتصفح داخل التطبيق · أيقونة المثبّت والتنفيذي والمزيل · favicon الموقع) — سبعة إطارات 16/24/32/48/64/128/256، 32-بت ARGB، 115,246 بايت
+- **كل PNG تصيير LANCZOS حتمي من ماستر الحزمة favicon-512.png:** علامة شريط العنوان وشاشاتها (mark-96) بايت-مطابقة عبر التطبيق والموقع · علامات الموقع mark-96/mark-192 بsrcSet 1x/2x · أيقونة Apple 180×180 على أرضية الزمرد (قوس iOS أضيق من قوس البلاطة المقاس 25.2% فكانت الأطراف ستسرب أهلة سوداء — اكتشفها فحص VLM وأصلحت) · أيقونة نافذة أول التشغيل icon.svg تضمّن تصيير 256 من الماستر
+- **متغيرات المدير العشرة كلها بلاطة الحزمة الواحدة:** قائمة الأسلاك الموقعة BRAND_ICON_IDS باقية حرفياً (عقد أسطول منشور على قناة announce الموقعة) لكن كل اختيار يرسم الأيقونة الرسمية الواحدة — حارس الهوية المجمّدة يرفض أي انحراف بالبايت ومعاينات لوحة الإدارة بايت-مطابقة للحقيقة التي يرسمها الأسطول
+- **فنّ المثبّت وبطاقة OG ولوك-أب الموقع بنفس التصميم المشحون** (لا لون ولا نمط تغيّر): العلامة بزوايا شفافة تتبع قوس الأثر المقاس 25.2% — ورأس صفحة المثبّت أعيدت ميزانيته بعد أن اكتشف فحص VLM قصّ حرف N الأخير (154px في شريط 150px → 145px مع حارس رياضي يرفض أي فيض مستقبلاً)
+- الأرقام: سطح المكتب **٢٩٨٠/٢٩٨٠** (126 ملفاً · منها 13 اختبار جولة جديدة + اختبارات الجولات ٦٧/٦٦/٢٢ على عقود الحزمة) · الموقع **٣٩٨/٣٩٨** · TypeScript ×2 · ESLint ×2 · التوليد حتمي (إعادة تشغيل المولدات تعيد نفس البايتات) · أصول الحزمة داخل app.asar مؤكدة والمحرك القديم غائب كلياً
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.0.96.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.96/THIQON-Setup-0.0.96.exe) | 116 MB |
+| [THIQON-Setup-0.0.96.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.96/THIQON-Setup-0.0.96.exe.blockmap) | 125 KB |
+| [THIQON-0.0.96-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.96/THIQON-0.0.96-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.96/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.0.96/SHA256SUMS.txt) | 183 B |
+
+**SHA256**
+```
+17a468dd6cb1b44a08cb28d2549845c861bddf0db9b9c08babb703da108070a9  THIQON-0.0.96-Portable.exe
+936c07416ead5191183c074a2a0f0c9dd81871d0a2b58c42b90a18faf22faeee  THIQON-Setup-0.0.96.exe
+```
 
 ## THIQON 0.0.95 — الجولة ٦٨ (الجلسة تنجو من الاستعادة + تصحيح محاذاة عنوان الثلاثية بالقياس الفعلي + إصلاحات رحلة النسخ الاحتياطي + ترميم قفل التثبيت)
 
