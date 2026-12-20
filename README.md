@@ -8,9 +8,37 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.0.100-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.2-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
+
+
+## THIQON 0.1.2 — الجولة ٧٥ (لوحات المظهر ثيمات كاملة + إكمال سلسلة الإصدارات وإصلاح جذر «تعذّر الوصول إلى مستودع التحديثات»)
+
+**توجيه المالك:** لوحات تبويب (المظهر) يجب أن تغيّر الألوان **كاملاً كثيمات** لا الألوان/الخطوط وحدها · إصدار الـTHIQON-Setup لم يكن ضمن آخر إصدار — راجعه وتأكد من دعمه لـx64 باحترافية · رسالة «تعذر إتمام التحديث. تعذر الوصول إلي مستودع التحديثات» من تبويب (عن التطبيق) عولجت من جذرها المقيس.
+
+- **اللوحات = ثيمات كاملة:** كل لوحة تُبدّل الخلفيات والأسطح والنصوص والأسطر والزجاج ولون التمييز **معاً** في الوضعين — نفس علاقات الإضاءة/التشبّع الزمردية حرفياً بصبغة كل لوحة، والزمرد الافتراضي مجمّد بالبايت (بلا `data-palette` كما كان)؛ الذهب والدلالي والطباعة ثابتة
+- **الثيم من أول إطار بلا وميض:** اللوحة تُطبَّق قبل أول طلاء من التفضيل الدائم (`thiqon.boot.palette` في main.tsx — قيم معروفة فقط، تدهور آمن) ولون إطار Electron يتبع اللوحة والسمة (`bootFrameColor` = `--bg` نفسه لكل لوحة/وضع — زمرد داكن/فاتح كما كانا بالضبط)
+- **عيّنة كل لوحة تعرض سطحها الحقيقي:** نقطة السطح (`bg`) تسبق نقاط الـAccent الثلاث — المعاينة صادقة مع الثيم الكامل
+- **جذر رسالة التحديث (مُثبت):** إصدار v0.1.1 نُشر بالنسخة النقالة وحدها — بلا `THIQON-Setup` ولا `latest.yml` ولا `blockmap` — فقرأ محرك التحديث أحدث وسوم (v0.1.1) وطلب `latest.yml` فأرجع **404 مُثبتاً على الأصل** (و0.0.100 كان يرجع 200) → صنّف خطأَ شبكة → «تعذّر الوصول إلى مستودع التحديثات». من هذه الجولة الأصول الأربعة كاملة تُرفق بالإصدار فيعود التحديث التلقائي لكل الأسطول (0.0.100 ← 0.1.2 مباشرة)
+- **THIQON-Setup x64 باحترافية:** NSIS `arch: x64` + `THIQON.exe` بترميز PE `0x8664` مُثبت + blockmap تفاضلي + `latest.yml` بشهادة sha512 مطابقة بالبايت (متحقق آلياً) — بُني على لينكس عبر مستخرج إلغاء التثبيت النقي `UninstallerReader` من مكتبة electron-builder نفسها (بلا wine — أداة wine 11 فشلت في بيئة البناء بحمل ntdll: c0000135)
+- **أرشيف كامل بلا صفحات ناقصة:** أصول v0.1.1 الناقصة أُلحقت بإصدارها من شجرة 0.1.1 نفسها (Setup + blockmap + latest.yml + SHA256SUMS موسّع)
+- الأرقام: سطح المكتب **3040/3040** (129 ملفاً) · TypeScript صارم ×2 · ESLint · الموقع **485/485** (29 ملفاً) · tsc · ESLint · next build نظيف · sha512 في latest.yml مطابق بالبايت
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.2.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.2/THIQON-Setup-0.1.2.exe) | 116 MB |
+| [THIQON-Setup-0.1.2.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.2/THIQON-Setup-0.1.2.exe.blockmap) | 126 KB |
+| [THIQON-0.1.2-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.2/THIQON-0.1.2-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.2/latest.yml) | 341 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.2/SHA256SUMS.txt) | 233 B |
+
+**فحوص التحقق (SHA-256):**
+
+```
+f846bf741b4e1c81f7c99001041616d0d039eccd1f54d869829ebb8e3663d98f  THIQON-Setup-0.1.2.exe
+8bb033f878b4a4dde0d81cf5cfcb535cddfe6c93080696cc81e702418aa8469b  THIQON-0.1.2-Portable.exe
+```
 
 ---
 
