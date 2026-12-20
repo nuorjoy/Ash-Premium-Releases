@@ -8,10 +8,42 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.2-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.3-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
+
+## THIQON 0.1.3 — الجولة ٧٦ (أمن حذف الحساب المطلق · توحيد الحساب المالي المركزي · مسار قيمة المخزون الحقيقي · نموذجا العميل والمنتج · تحصين الموقع A–E)
+
+**توجيه المالك (×5 + تدقيق أمني A–E):** حذف الحساب المطلق يجب أن يُثبت ربط مقعد الجهاز الفعلي داخل المعاملة نفسها لا بالتوكن وحده · قاعدة واحدة لخصم الفاتورة في كل المحركات · مسار قيمة المخزون إعمار من دفتر الأحداث نفسه · البريد وتاريخ الميلاد في خط واحد وصورة المنتج أعلى النموذج · تحصين الموقع (تسجيل ذرّي · غلاف أخطاء موحد · سقف ذاكرة) — دون أي تغيير للهوية البصرية.
+
+- **(A — أمن) حذف الحساب المطلق يثبت ربط المقعد داخل المعاملة:** التوكن الصالح توقيعاً لم يعد كافياً — الجهاز القديم المفكوك أو المعاد ربطه بترخيص آخر لا يستطيع حذف الترخيص الحالي ومقاعد بقية الأجهزة · قفل استشاري بترتيب التفعيل نفسه يغلق التزامن مع rebind/activate · الجهاز المحجوب لا يستطيع تدمير الحساب (403 DEVICE_BLOCKED) · الإتمام الخامل المثبَت (revoked + صفر مقاعد + حدث account_deleted سابق لنفس الجهاز) يعيد إصدار التأكيد الموقّع دون أي تغيير حالة · العميل يمسح بياناته المحلية فقط على المظروف الموقّع outcome=account_deleted كما كان — توافق كامل مع العملاء المنشورين
+- **(B — محاسبة) توحيد الحساب المالي المركزي:** قاعدة واحدة لخصم الفاتورة في كل المحركات تُنسب على قيمة الأسطر الصافية (لا الكميات): الشاشة والتقارير ولوحة المؤشرات والمرتجعات · ربح الفاتورة الحالي في تفاصيل المبيعات يُحسب بمستندات المرتجعات نفسها (saleCurrentProfitMinor) فيتطابق مع التقارير ولوحة المؤشرات على الوحدة الصغرى بحكم البناء · الفواتير أحادية السطر وقيمة-السطر-الواحدة متطابقة تحت القاعدتين — التاريخ المحفوظ لا يتغير
+- **مسار قيمة المخزون الحقيقي:** المسار السباعي في لوحة التحكم صار إعماراً من دفتر الأحداث نفسه — المشتريات المستلمة (بأسعار بنودها وتاريخ استلامها الفعلي) وتسويات المخزون والجرد تدخل المعادلة؛ لم يعد تقديراً يتجاهل وصول البضاعة
+- **نموذجا العميل والمنتج:** البريد الإلكتروني وتاريخ الميلاد في خط واحد متساوٍ · صورة المنتج في أعلى النموذج فوق اسم المنتج — بإيقاع المسافات نفسه ودون أي إعادة تصميم للهوية البصرية
+- **(C/D/E — موقع) التحصين:** تسجيل الإصدار ذرّي متسلسل (معاملة واحدة + قفل استشاري — لا سباق نشر متزامن ولا كتابة منقسمة) · غلاف أخطاء موحد لإنشاء الإعلانات (لا HTML خام 500) · سقف صلب لذاكرة محدّد السعر (20,000 دلو — تنظيف المنتهي أولاً ولا حذف دلو حي أبداً)
+- **البناء:** `THIQON-Setup` لـ**x64** (NSIS ثنائي اللغة) + blockmap تفاضلي + `latest.yml` مطابق sha512 بالبايت — بُني على لينكس عبر مستخرج إلغاء التثبيت النقي `UninstallerReader` بلا wine (الرقعة المؤقتة الموثقة للجولتين ٧٥/٧٦ في `docs/engineering/audit-round-75/REPORT.md` §2)
+- **توضيح الأرشيف (v0.1.0):** وسْم v0.1.0 معلم إعادة الترقيم الوثيقي في الجولة ٧٤ (0.0.100 → 0.01.00 → 0.1.x) — لا بناء مستقل له ولا أصول؛ ثنائياته المتطابقة بايت-ببايت هي أصول v0.0.100 نفسها، والنسخ العملية هي v0.1.1 فما فوق (وبدءاً منها رُفقت أصول كل إصدار كاملة)، وأي عميل على v0.0.x يحدَّث مباشرة إلى v0.1.2 فما فوق — لا يمر بهذا الوسم (ملاحظة الإصدار على GitHub حُدّثت بالمثل)
+- الأرقام: سطح المكتب **3056/3057** (الوحيد المتبقي بيئي — ورقة أيقونات البناء لا توجد في clone طازج، مُثبَت بالدليل) · TypeScript نظيف ×2 · ESLint نظيف · الموقع **498/498** · tsc · ESLint · نشر إنتاج Vercel بتسجيل ذرّي — التقرير الكامل: `docs/engineering/audit-round-76/REPORT.md` في المستودع الرئيسي
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.3.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.3/THIQON-Setup-0.1.3.exe) | 116 MB |
+| [THIQON-Setup-0.1.3.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.3/THIQON-Setup-0.1.3.exe.blockmap) | 126 KB |
+| [THIQON-0.1.3-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.3/THIQON-0.1.3-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.3/latest.yml) | 341 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.3/SHA256SUMS.txt) | 233 B |
+
+**فحوص التحقق (SHA-256):**
+
+```
+3ece78d21c1264a95423c67a5bf72819abe182c96d48253a52407ea0e40b4647  THIQON-Setup-0.1.3.exe
+f9a7ad5c7ed043162f9288a3d7aad247efd349ca9c283d02960e978e2e48d6ec  THIQON-0.1.3-Portable.exe
+```
+
+> sha512 داخل `latest.yml` مُطابق بالبايت لملف الـSetup نفسه (مُتحقق آلياً وقت البناء).
+
+---
 
 ## THIQON 0.1.2 — الجولة ٧٥ (لوحات المظهر ثيمات كاملة + إكمال سلسلة الإصدارات وإصلاح جذر «تعذّر الوصول إلى مستودع التحديثات»)
 
