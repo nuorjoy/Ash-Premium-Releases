@@ -8,10 +8,29 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.7-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.8-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
+
+## THIQON 0.1.8 — الجولة ٨١ (مربع Premium لإدخال البيانات + THIQON الدقيقة بـ«ON» خضراء + تنقية الهبوط ولوحة التحكم)
+
+**توجيه المالك (×3):** «عند واجهة أدخل البيانات (القطاع والنشاط، بيانات المتجر، حساب المدير، مفتاح الاستعادة) اعادة تطوير الإطار واجعله مربع بطريقة Premium» · «في صفحة الهبوط ولوحة التحكم (/admin) تأكد أن كلمة (THIQON) مكتوبة بدقة دون أي تباعد في الحروف لأن الحروف (ON) تبدو متفرقة، واجعل (ON) باللون الأخضر» · «احذف الألوان المشتتة وتوهج الألوان واللمعان بطريقة دقيقة جداً — اترك صفحة نقية ونظيفة بدقة».
+
+- **المربع Premium المركزي:** بطاقة معالج أول تشغيل كانت عموداً ملائقاً لحافتي النافذة كامل الارتفاع — الآن **مربع مركّز في وسط الشاشة بفراغ حواف** (توسيط flex وسقف `max-h-full`: لا تتجاوز الشاشة أبداً والطول الزائد يذوب في **التمرير الداخلي**) مع **كل ضمانات الجولة ٨٠ حرفياً**: الذيل الثابت والـCTA مرئي دائماً وشريط الخطوات الآمن `min-w-0` والمفتاح مقطّع مجموعاته الثماني — **ومكسب سحب**: حاوية التوسيط نفسها منطقة سحب (النافذة تُحرَّك من أي فراغ حول المربع والبطاقة `no-drag` تفاعلية حية)
+- **THIQON بدقة:** الجذر المقيس — **فراغ نصي حرفي** بين THIQ وON في المصدر + `tracking-wide` فوق الكلمة كانا يجعلان «ON» متفرقة فعلاً عن بقية الحروف؛ أزيل الفراغ والتتبّع في المواضع الثلاثة (رأس الهبوط · فوتر الهبوط · علامة /admin) — الكلمة الآن **THIQON متصلة** و**«ON» بالأخضر**: أخضر اللوحة نفسه `#39c98e` داكناً (≈8:1) وتجاوز WCAG نهارياً `#15803d` (4.7:1) — نفس نمط تجاوز الذهب البروفايل، لا لون مبتكر
+- **التنقية الدقيقة (لا لون هوية ولا خط ولا بنية تغيّرت):** هالة `hero-glow` عن بطل الهبوط وشاشتَي الدخول/2FA في /admin · نبضة `animate-ping` عن رقاقة الإصدار (نقطة ثابتة هادئة) · تدرّج النص اللمّاع عن «يعمل بلا إنترنت» و«باحترافية؟» (ذهب صلب) · توهج اللقطة الملوّن `blur-3xl` · **ظلال الأزرار الملوّنة** من كل زر على الهبوط وكل شاشات /admin السبع وشارات المستخدم — الأزرار بتدرّجها وشكلها كما هي حرفياً · توهج تمرير رقائق التواصل — صفحات الخطأ عمداً خارج التوجيه بهويتها القائمة
+- الأرقام: سطح المكتب **٣١٨٨/٣١٨٨** (١٣٥ ملفاً — ٧ اختبارات ج٨١) · الموقع **٥٠٩/٥٠٩** (١١ اختبار ج٨١) · TS×2 · ESLint×2 · بناءان — التقرير الكامل: `docs/engineering/audit-round-81/REPORT.md` في المستودع الرئيسي
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.8.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/THIQON-Setup-0.1.8.exe) | 116 MB |
+| [THIQON-0.1.8-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/THIQON-0.1.8-Portable.exe) | 103 MB |
+| [THIQON-Setup-0.1.8.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/THIQON-Setup-0.1.8.exe.blockmap) | 126 KB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/latest.yml) | 341 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/SHA256SUMS.txt) | 181 B |
+
+---
 
 ## THIQON 0.1.7 — الجولة ٨٠ (إطار إدخال البيانات Premium مرن بالكامل: مفتاح الاستعادة داخل الإطار دائماً + تدقيق الوكلاء الخارقين الثلاثي + محاكاة التفعيل الكاملة)
 
