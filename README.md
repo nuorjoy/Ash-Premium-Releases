@@ -8,10 +8,28 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.10-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.11-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
+
+## THIQON 0.1.11 — الجولة ٨٤ (قاموس رسائل الخادم ثنائي اللغة + الأسماء الميسّرة الثنائية على الهبوط — إغلاق متبقيات الجولة ٨٢)
+
+**المنهجية:** إغلاق البندين المتبقيين الموثقين في تقرير الجولة ٨٢ — «رسائل الخادم المتعابه من API تبقى عربية في وضع EN (يحتاج جولة مستقلة: قاموس رسائل الخادم)» و«سمات aria على الهبوط» — بتغييرات إضافيّة فقط: الرسالة العربية بالبايت كما هي في كل الأوضاع، وبلا أي migration أو مساس ألوان/هوية.
+
+- **قاموس رسائل الخادم (messageEn الإضافيّة):** كل حكم فشل يبثه أي مسار API (٢٩٩ موضع استدعاء · ١٤٦ رسالة مميزة) صار يحمل **شقيقة إنجليزية احترافية إضافية** من القاموس الجديد `lib/server-messages.ts` (**١٥١ مدخلاً + ٦ أنماط معلَمة** بأرقام الطلب: دقائق القفل · أحجام الأجزاء · ترتيب الجزء · قيم حقول الإعدادات) — **استدعاءات fail() لم تُمس** والعقود المثبّتة بالمصدر سليمة · **الانتقاء عند حدّ التطبيع في كلا العميلين:** الموقع (adminFetch — الحدّ الوحيد الذي تقرأ منه كل أسطح اللوحة + مسارات الدخول الخام الأربعة + جزء XHR للرفع) وسطح المكتب (main يمرّرها عبر جسور التفعيل/الإلغاء/الدعم والعارض ينتقي بـ pickBiText — عقد نصوص التاجر نفسه) · **مجهولة القاموس تسقط هادئة للعربية** (لا رسالة فارغة أبداً) · **عقد التغطية يمشي كل رسالة حرفية في كل مسارات API** فأي رسالة مستقبلية بلا ترجمة تفشل CI بدل أن تُشحن بصمت
+- **الأسماء الميسّرة الثنائية على الهبوط:** ٥ سِمات aria في القشرة العميلية + سمة وعنوان زر السمة عبر مراقب لغة حيّ (نمط مصدر الحقيقة الواحد نفسه: `html[data-lang]` + MutationObserver) · المقطعان الخادميان (معرض اللقطات وروابط سريعة) عبر **aria-labelledby إلى نص `<Bi>` مخفي sr-only** — عقد CSS الخادم نفسه للنص المرئي: كلا الصيغتين تُرسمان في الخادم وCSS يخفي غير النشط (**صفر كلفة عميل جديدة**) والمعلن الشاشة يسمع لغته (WCAG 3.1.2) والعربية الافتراضية حرفياً كما كانت
+- الأرقام: الموقع **547/547** (٢١ عقد ج٨٤) · سطح المكتب **٣٢٤٣/٣٢٤٣** (١١ عقداً) · TS×2 · ESLint×2 · أيقونات حتمية صفر انحراف · بناءان — التقرير الكامل: `docs/engineering/audit-round-84/REPORT.md` في المستودع الرئيسي
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.11.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/THIQON-Setup-0.1.11.exe) | 116 MB |
+| [THIQON-0.1.11-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/THIQON-0.1.11-Portable.exe) | 103 MB |
+| [THIQON-Setup-0.1.11.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/THIQON-Setup-0.1.11.exe.blockmap) | 125 KB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/SHA256SUMS.txt) | 183 B |
+
+---
 
 ## THIQON 0.1.10 — الجولة ٨٣ (وحدات الحقول لكل قطاع ونوع عمل + التلميحات الاحترافية داخل الحقول + مفاتيح إخفاء الحقول الافتراضية + التخصيص مثل الأنظمة الكبيرة)
 
