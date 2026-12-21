@@ -8,10 +8,29 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.8-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.9-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
+
+## THIQON 0.1.9 — الجولة ٨٢ («ON» الخضراء في كل الأسطح + اللغة الإنجليزية بزر التبديل + المال الدقيق 14/11)
+
+**توجيه المالك (×3):** «راجع كلمة (THIQON) في لوحة التحكم (/admin) وصفحة الهبوط بطريقة جداً (صفحة تسجيل دخول الادمن، صفحة الخطأ…الخ) تكون نفس كلمة (THIQON) حروف (ON) عليها لون اخضر بدقة واحترافية عالية» · «اضافة اللغة الانجليزية في لوحة التحكم (/admin) وصفحة الهبوط بطريقة جداً، زر تبديل اللغة» · (الميراث الحرفي من الجولات السابقة) دقة الحساب المالي — lineTotalMinor(0.009, 1500) يجب أن تكون 14 لا 13.
+
+- **«ON» الخضراء في كل مكان:** ثلاثة مواضع كانت خارج عقد الجولة ٨١ فوُحّدت — **بطاقة دخول اللوحة** («ON» كانت ذهبية #c5a46d) · **صفحات الخطأ كافة** (404/401/403/500/503 في الجذر واللوحة — الكلمة كانت عادية بلا تلوين) · **صفحة الطوارئ global-error** (خارج globals.css — الأخضر النهاري الآمن WCAG نفسه #15803d مباشرة) — العلامة الآن THIQON واحدة بالأخضر عبر كل أسطح الموقع (داكناً #39c98e ≈8:1 · نهارياً تجاوز #15803d 4.7:1)
+- **الإنجليزية بزر التبديل (الهبوط + اللوحة كاملة):** طبقتان هندسيتان — **الهبوط** بنص ثنائي يُرسم في الخادم (مكوّن `<Bi>` + عقد CSS على `html[data-lang]` — صفر كلفة عميل إضافية للتركيبة الخادمية، والعربية الخام بقيت مصدر JSON-LD حرفياً) · **اللوحة** بسياق React `useLang().t()` في الشاشات التسع + الدخول بخطوتيه — والزر (عائلة مبدّل الوضع نفسه 36px) في رأس الهبوط وبوابة الدخول وشريط اللوحة، والاختيار يُحفظ ويستعاد **قبل أول طلقة رسم** (لا وميض — نفس نمط الثيم) ويقلب الاتجاه واللغة معه (EN ← ltr)، والعربية تبقى الافتراض الأصيل بعرض متطابق بايت-بالبایت
+- **المال الدقيق (P0):** الضرب العائم كان يكسر نصف-الأعلى عند حدود .5 العشرية — `lineTotalMinor(0.009, 1500)` = 13 (عائم 13.499999999999998) والصحيح **14**، و`pctMinor(1500, 0.7)` = 10 والصحيح **11** — المساران الآن **BigInt صحيح كامل** (الكمية بآلافها الصحيحة × الوحدة، والنسبة بأجزاء-من-مئة) بلا أي طفو، مع تقييد صاخب خارج النطاق الآمن وكل العقود التاريخية باقية حرفياً + اختبارات انحدار على قيم المالك الحرفية
+- الأرقام: الموقع **526/526** (17 عقد ج٨٢) · سطح المكتب **3205/3205 كاملة 100٪** (8 عقود ج٨٢ + إغلاق فجوة أيقونات بيئية) · TS×2 · ESLint×2 · بناءان — التقرير الكامل: `docs/engineering/audit-round-82/REPORT.md` في المستودع الرئيسي
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.9.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.9/THIQON-Setup-0.1.9.exe) | 116 MB |
+| [THIQON-0.1.9-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.9/THIQON-0.1.9-Portable.exe) | 103 MB |
+| [THIQON-Setup-0.1.9.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.9/THIQON-Setup-0.1.9.exe.blockmap) | 125 KB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.9/latest.yml) | 341 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.9/SHA256SUMS.txt) | 180 B |
+
+---
 
 ## THIQON 0.1.8 — الجولة ٨١ (مربع Premium لإدخال البيانات + THIQON الدقيقة بـ«ON» خضراء + تنقية الهبوط ولوحة التحكم)
 
