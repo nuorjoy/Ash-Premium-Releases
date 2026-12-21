@@ -8,10 +8,30 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.9-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.10-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
+
+## THIQON 0.1.10 — الجولة ٨٣ (وحدات الحقول لكل قطاع ونوع عمل + التلميحات الاحترافية داخل الحقول + مفاتيح إخفاء الحقول الافتراضية + التخصيص مثل الأنظمة الكبيرة)
+
+**توجيه المالك:** «أطلق Agents متطورة لتطوير وحدات دقيقة جداً لكل (قطاع، نوع عمل)… والنصوص التلميحية داخل الحقول… وزر switch on/off لإخفاء الحقول الافتراضية… ونظام تخصيص مثل الأنظمة الكبيرة».
+
+- **وحدات الحقول الدقيقة لكل (قطاع، نوع عمل) — وكلاء المحتوى الثلاثة:** **٨٧ نوع عمل مغطى بالكامل** (بروفايل غير فارغ لكل قطاع ونوع بلا معرّف مكرر وكل حقل ثنائي اللغة ومُلمَّح) + **٣٥ كتلة كتالوج جديدة (٧٢ → ١٠٧)**: ظروف التخزين · رقم التسجيل الدوائي · مقاس الشاشة · عدد الجلسات · فئة عمرية · صيام · طابق · ليالٍ · نوع الوجبة · السنة الدراسية · المنهج · نوع المعدن · جنس · ربع · رقم القسم · صنف الأصل · نوع الضريبة · عدد الركاب · غرف نوم · رقم اللوحة · رقم التتبع · نوع التخزين · رقم الطاولة · تاريخ الحصاد · حجم الأصيص · الجهد · مقاس الأنبوب… بـ**عقد الإلحاق في الذيل فقط** — النوع القديم يحتفظ بكل معرّفاته بالترتيب نفسه والجديد يُلحق آخراً (لا تصادم واحد: 72+35=107 فريدة كلها)
+- **التلميحات الاحترافية داخل الحقول:** **١١٦ تلميحاً ثنائي اللغة** (hintAr/hintEn بمثال حقيقي ≤60 حرفاً — البروفايل: «اسم الشركة المصنعة — مثال: Samsung» · IMEI: «رقم IMEI من 15 رقماً خلف الهاتف أو عبر *#06#») تُرسم داخل ودجت الحقل بلغة الواجهة الحية مع سقوط عبر اللغتين — **إرشاد للمُشغّل لا تحقق للقيمة**
+- **مفاتيح إخفاء الحقول الافتراضية (زر switch on/off):** لكل حقل من حقول البروفايل المدمجة (المهيكلة والكتل معاً) — **الإخفاء عرض فقط: البيانات المحفوظة في الدفتر لا تُمس أبداً** وتعود عند الإظهار وتُحفظ عند التحرير (sanitizeHiddenProductFields فاشل-مغلق · hiddenIds ترشّح الدمج الموحّد وحده · «إظهار الكل» يستعيد حقول البروفايل الحالية فقط) · دفاتر ≤0.1.9 بلا المفتاح = السلوك نفسه حرفياً
+- **التخصيص مثل الأنظمة الكبيرة:** **قائمة الاختيار الصارمة select** (قائمة مغلقة لا تصح بأقل من خيارين بعد التعقيم — تسقط إلى text بلا فقدان بيانات أبداً) + **إعادة الترتيب** بأزرار أعلى/أسفل (ترتيب التاجر مصون عبر التعقيم) + **التعديل** للاسمين والتلميحين والنوع والخيارات مع المعرّف لا يُمسّ أبداً (مفاتيح قيم المنتجات المحفوظة) + **تلميحات التاجر** hintAr/hintEn داخل حقله مثل الكتل المضمّنة
+- الأرقام: سطح المكتب **٣٢٣٢/٣٢٣٢ كاملة 100٪** (٢٧ عقد ج٨٣ + تحديث العقود التاريخية — واختبار الأيقونات البيئي الموروث أُغلق بتوليد الأيقونات الحتمي بلا فروق في git) · الموقع **526/526** · TS×2 · ESLint×2 · بناءان — التقرير الكامل: `docs/engineering/audit-round-83/REPORT.md` في المستودع الرئيسي
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.10.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.10/THIQON-Setup-0.1.10.exe) | 116 MB |
+| [THIQON-0.1.10-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.10/THIQON-0.1.10-Portable.exe) | 103 MB |
+| [THIQON-Setup-0.1.10.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.10/THIQON-Setup-0.1.10.exe.blockmap) | 125 KB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.10/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.10/SHA256SUMS.txt) | 183 B |
+
+---
 
 ## THIQON 0.1.9 — الجولة ٨٢ («ON» الخضراء في كل الأسطح + اللغة الإنجليزية بزر التبديل + المال الدقيق 14/11)
 
