@@ -8,11 +8,29 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.11-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.12-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
-> **حالة التحقق (2026-12-21 — الجولة ٨٥/استمرار الجولة ٨٤):** الإصدارات الخمسة المنشورة (v0.1.7 → v0.1.11) مؤكدة الوجود بأصولها الخمسة كاملةً لكل إصدار. أعيد اليوم **تنزيل v0.1.11 كاملاً والتحقق بايت-بالبايت**: SHA256 للـSetup `06ad56e4…` وSHA512 المرمّز في `latest.yml` والـPortable `3d55753a…` — كلها مطابقة للأصول المرفوعة. **v0.1.11 يبقى الإصدار الجاري** — الجولات بعده هندسية على الشجرة المصدرية فقط وتُشحن مع الإصدار القادم: خرائط ج١ (المعمارية/الكود/تدفق البيانات/الشاشات) ثم إصلاح F-85-1 (حارس زوج القطاع/نوع العمل عند حدود التطبيع — صحة بيانات بلا أي مساس بصري؛ 3261/3261 اختباراً). ثنائيّات v0.1.11 أعلاه هي قناة التوزيع السارية. القناة الحية: https://ashpremium.vercel.app (`/api/latest` → `0.1.11`).
+> **حالة التحقق (2026-12-21 — الجولة ٨٦):** **v0.1.12 منشور ومتحقق بتنزيل كامل بايت-بالبايت** (SHA256 للـSetup `f689aeb4…` · SHA512 المرمّز في `latest.yml` مطابق · الـPortable `a1ff1695…`) — ويتقدم الإصدارات الستة المنشورة (v0.1.7 → v0.1.12) بأصولها الخمسة كاملةً لكل إصدار. **v0.1.12 هو الإصدار الجاري:** يحمل إصلاح سلامة البيانات F-85-1 (حارس زوج القطاع/نوع العمل عند حدود التطبيع — ١٨ عقد انحدار؛ 3261/3261) وخرائط الأساس الهندسية للجولة ٨٥. القناة الحية: https://ashpremium.vercel.app (`/api/latest` → `0.1.12`).
+
+## THIQON 0.1.12 — الجولة ٨٦ (حارس زوج القطاع/نوع العمل عند حدود التطبيع — إصلاح سلامة البيانات F-85-1 يصل إلى الأسطول)
+
+**المنهجية:** جولة إصدار — إخراج إصلاح سلامة البيانات المثبت F-85-1 (ج٨٥ — P1 بالقراءة المباشرة للكود) من الشجرة المصدرية إلى قناة التوزيع، بلا أي مساس بصري أو migration.
+
+- **حارس فاشل-مغلق لزوج (القطاع، نوع العمل) عند حدود التطبيع نفسها:** كان التحقق يعمل في معالج أول تشغيل فقط، فكانت مسارات الإقلاع واستعادة النسخ الاحتياطية ودمج الإعدادات — كلها عبر normalizeSettings → cleanStore — تمرّر معرّف قطاع مجهولاً أو زوجاً غير متوافق بصمت (ملف نسخة محرر يدوياً أو كتالوج إصدار مستقبلي) فيستقر في الدفتر ويوهم نموذج المنتج بروفايل غريب · الحارس الآن داخل cleanStore (نقطة العبور الوحيدة للمسارات الأربعة): **قطاع مجهول → يسقط الحقلان** والنشاط يبقى «غير محدد» كما في كل دفاتر ≤0.1.5 حرفياً · **نوع يتيم أو لا ينتمي لقطاعه → يسقط النوع ونصه فقط** والقطاع الصحيح يبقى والنموذج يهبط لافتراضي القطاع · **الزوج الصالح — بما فيه other+other بنصيهما — يعبر بالبايت** · **صفر فقدان بيانات**: قيم customFields على المنتجات لا تُمس أبداً وتحقق أول التشغيل باقٍ كتعميق دفاعي
+- **١٨ عقد انحدار** في `round85-sector-gate.test.ts` (كل تأكيدات السقوط كانت تفشل على الكود قبل الإصلاح) · خرائط الأساس الهندسية للجولة ٨٥ (المعمارية/الكود/تدفق البيانات/الشاشات) تُشحن مع الإصدار
+- الأرقام: سطح المكتب **٣٢٦١/٣٢٦١** · الموقع **٥٤٧/٥٤٧** · TS×2 · ESLint×2 · أيقونات حتمية صفر انحراف · بناءان (fuses مطبقة — hardened build) — التقرير الكامل: `docs/engineering/audit-round-86/REPORT.md` في المستودع الرئيسي
+
+| الملف | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.12.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/THIQON-Setup-0.1.12.exe) | 116 MB |
+| [THIQON-0.1.12-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/THIQON-0.1.12-Portable.exe) | 103 MB |
+| [THIQON-Setup-0.1.12.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/THIQON-Setup-0.1.12.exe.blockmap) | 125 KB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/SHA256SUMS.txt) | 183 B |
+
+---
 
 ## THIQON 0.1.11 — الجولة ٨٤ (قاموس رسائل الخادم ثنائي اللغة + الأسماء الميسّرة الثنائية على الهبوط — إغلاق متبقيات الجولة ٨٢)
 
