@@ -8,11 +8,32 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.12-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.13-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
-> **حالة التحقق (2026-12-21 — الجولة ٨٦):** **v0.1.12 منشور ومتحقق بتنزيل كامل بايت-بالبايت** (SHA256 للـSetup `f689aeb4…` · SHA512 المرمّز في `latest.yml` مطابق · الـPortable `a1ff1695…`) — ويتقدم الإصدارات الستة المنشورة (v0.1.7 → v0.1.12) بأصولها الخمسة كاملةً لكل إصدار. **v0.1.12 هو الإصدار الجاري:** يحمل إصلاح سلامة البيانات F-85-1 (حارس زوج القطاع/نوع العمل عند حدود التطبيع — ١٨ عقد انحدار؛ 3261/3261) وخرائط الأساس الهندسية للجولة ٨٥. القناة الحية: https://ashpremium.vercel.app (`/api/latest` → `0.1.12`).
+> **حالة التحقق (2026-12-22 — الجولة ٨٧):** **v0.1.13 منشور ومتحقق بتنزيل كامل بايت-بالبايت** (SHA256 للـSetup `6f9159c4…` · SHA512 المرمّز في `latest.yml` مطابق · الـPortable `d93bc786…`) — ويتقدم الإصدارات السبعة المنشورة (v0.1.7 → v0.1.13) بأصولها الخمسة كاملةً لكل إصدار. **v0.1.13 هو الإصدار الجاري:** يحمل ملفات تشغيل الأعمال للأنواع الـ87 — Business Operating Profiles (سجل الوحدات المركزي + بوابة رباعية الطبقات بـ«افتراضي الرفض» · فصل السلعة/الخدمة/المادة/الأصل · محرك التحقق في الواجهة والدفتر · بروفايلات وحدات القياس؛ ٣٣٧٣/٣٣٧٣). القناة الحية: https://ashpremium.vercel.app (`/api/latest` → `0.1.12` — نشر الموقع الجديد يتبع الإصدار).
+
+## THIQON 0.1.13 — الجولة ٨٧ (ملفات تشغيل الأعمال للأنواع الـ87 — Business Operating Profiles: سجل الوحدات المركزي + بوابة رباعية الطبقات بـ«افتراضي الرفض»)
+
+**المنهجية:** توجيه المالك نُفّذ كطبقة تشغيل كاملة فوق الكتالوج القطاعي القائم — سجل وحدات مركزي يربط كل وحدة بمساراتها وصلاحياتها وتبعياتها وكياناتها وعملياتها، وإتاحة أي وحدة = (ملف النشاط يسمح) AND (المستخدم يملك الصلاحية) مع «افتراضي الرفض» فاشل-المغلق — بلا أي migration وبلا أي تغيير بصري في RTL: كل دفاتر ≤0.1.12 تعمل بايت-بالبايت (الغياب = سلعة).
+
+- **سجل الوحدات المركزي + البوابة الرباعية الطبقات بـ«افتراضي الرفض»:** ٢٠ وحدة بمساراتها وصلاحياتها وتبعياتها وكياناتها وعملياتها · البوابة تعمل في أربع طبقات: المسار في App · القائمة الجانبية · بطاقات لوحة التحكم · **عمليات طبقة المجال الـ41 في الدفتر** — الوصول المباشر للمسار واستدعاء العمليات يُرفضان **حتى للمدير الكامل** (الصلاحيات لا تتجاوز ملف النشاط) · **التعليم بلا نقطة بيع ولا مخزون متجر ولا جرد ولا ضمان ولا صيانة**، والفوترة عبر عروض الأسعار المحوّلة
+- **فصل السلعة والخدمة والمادة والأصل:** الخدمة تُباع بلا رصيد مخزون (لا فحص ولا خصم ولا قيد حركة ولا استرجاع) · المادة والأصل لا تدخلان بيعاً جديداً (**إصلاح createQuote المكتشف**) · الحزم والوصفات خارطة طريق موثقة بصدق (لا BOM بعد)
+- **محرك التحقق متعدد الكيانات:** (إلزامي/شرطي/حدود/دقة/نمط) يعمل في الواجهة وطبقة الدفتر معاً — الرفض صريح برسالة لا قصّ صامت، ومحرر حقول التاجر صار يحمل القواعد
+- **بروفايلات وحدات القياس:** ١١ بعداً · ٦٨ وحدة · تحويلات دقيقة داخل البعد فقط ولا تحويل بين أبعاد مختلفة أبداً (الجلسة ليست ساعة والطرد ليس كجم والغرفة ليست ليلة)
+- **الموقع:** مسارات لغة احترافية /ar و/en بـSSR صحيح + hreflang + sitemap ثنائي + العلامة العربية «ثيكون» + dir لكل نص + خصائص منطقية للـLTR + حقول إنجليزية للإدارة (fallback عربي)
+- الأرقام: سطح المكتب **٣٣٧٣/٣٣٧٣** (٣٢٦١ + ١١٢ جديدة) · الموقع **٥٨٦/٥٨٦** (٥٤٧ + ٣٩ جديدة) · TS×3 · ESLint×2 — لا migration · لا تغيير بصري في RTL
+
+| الملف | الحجم | sha256 |
+|---|---|---|
+| [THIQON-Setup-0.1.13.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.13/THIQON-Setup-0.1.13.exe) | 116 MB | `6f9159c4cbc34a96830cff00ac8a156db1df9527d821a0151fa9b0661a348665` |
+| [THIQON-0.1.13-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.13/THIQON-0.1.13-Portable.exe) | 103 MB | `d93bc786bbabe92183cd54f3a6303d926cc873bf56941fcc2386452ef7b48fd6` |
+| [THIQON-Setup-0.1.13.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.13/THIQON-Setup-0.1.13.exe.blockmap) | 125 KB | — (قناة التحديث التفاضلي) |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.13/latest.yml) | 344 B | — (version: 0.1.13 · sha512 مطابق للـSetup) |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.13/SHA256SUMS.txt) | 183 B | — (بصمتا Setup/Portable أعلاه) |
+
+---
 
 ## THIQON 0.1.12 — الجولة ٨٦ (حارس زوج القطاع/نوع العمل عند حدود التطبيع — إصلاح سلامة البيانات F-85-1 يصل إلى الأسطول)
 
