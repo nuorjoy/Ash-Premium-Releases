@@ -8,13 +8,13 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.6-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.7-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
-> **حالة التحقق (2026-12-23 — استعادة السُلّم الأصلي):** **v0.1.6 (الجولة ٧٩) هو الإصدار الجاري والأعلى في القناة** — قرار المالك استعادة الترقيم الأصلي ما قبل السحب (الجولات ٧٨/٧٩/٨٠ = 0.1.5/0.1.6/0.1.7)، وكل إصدار أُعيد بناؤه من شجرة جولته الأصلية برقمه الصحيح مضمّناً داخل الملف التنفيذي (ProductVersion/FileVersion 0.1.6 — متحقق بمحلل مستقل) وبأصوله الخمسة (Setup · Portable · blockmap · latest.yml · SHA256SUMS) وشهادة sha512 داخل latest.yml مطابقة بالبايت. القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+> **حالة التحقق (2026-12-23 — استعادة السُلّم الأصلي):** **v0.1.7 (الجولة ٨٠) هو الإصدار الجاري والأعلى في القناة** — قرار المالك استعادة الترقيم الأصلي ما قبل السحب: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠)** — كل إصدار أُعيد بناؤه من شجرة جولته الأصلية برقمه الصحيح مضمّناً داخل الملف التنفيذي (ProductVersion مُتحقق ×3 بمحلل مستقل · كعب المُزيل داخل المثبّت يحمل رقمه) وبأصوله الخمسة (Setup · Portable · blockmap · latest.yml · SHA256SUMS) وشهادة sha512 داخل latest.yml مطابقة بالبايت، والإصدارات 0.1.16/0.1.17/0.1.18 السابقة سُحبت بأصولها ووسومها. المستودع الرئيسي يحمل 0.1.8 (التطوير الجاري). القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
 
-## THIQON 0.1.18 — الجولة ٨٠ (تحسينات UI/UX العميقة — توجيه المالك — + ترتيب الرمز العربي «123,344 ج.س»)
+## THIQON 0.1.7 — الجولة ٨٠ (تحسينات UI/UX العميقة — توجيه المالك — + ترتيب الرمز العربي «123,344 ج.س»)
 
 **المحرك:** توجيه المالك — قائمة نقاط الضعف وفرص التحسين العميقة في ستة محاور (نقاط البيع · الشريط العلوي والجانبي · الإعدادات · اللوحة · الموقع ولوحة الإدارة · إمكانية الوصول) مع طلب صريح بإصلاح تنسيق رموز العملات بالعربية. **صفر تغيير للهوية البصرية** — كل إضافة بلغة المكونات والرموز القائمة.
 
@@ -26,21 +26,21 @@
 - **(الموقع) معرض لقطات مبوّب حسب الدور** بمبدّل فوري داكن/فاتح + Lightbox + **«كيف تبدأ في ٣ دقائق»** تحت زر التحميل؛ **(الإدارة) فلاتر سريعة** (تنتهي خلال ٧ أيام · أجهزة محجوبة · غير مستخدمة) + **إجراءات جماعية بشريط عائم** (إبطال/استعادة) بمسار الخدمة نفسه وRBAC كامل
 - **(إمكانية الوصول) حلقة تركيز موحّدة** لكل عنصر تفاعلي + **تباين AA للوضع الفاتح** (النص الثانوي والذهبي على الأبيض — نفس العائلة بدرجة أعمق؛ الداكن والطباعة المجمّدة لم يُمسّا)
 
-**التحقق:** سطح المكتب **٣٢٢٠/٣٢٢٠** (١٣٧ ملفاً — ٤٠ اختبار انحدار جديداً) · TS×2 · ESLint · المثبّت ProductVersion 0.1.18 · الحمولة PE x64 (0x8664) · كل مفاتيح الجولة مؤكدة داخل asar · الموقع **٦٥٧/٦٥٧** (٢٦ جديداً) · tsc · ESLint
+**التحقق:** سطح المكتب **٣٢٢٠/٣٢٢٠** (١٣٧ ملفاً — ٤٠ اختبار انحدار جديداً) · TS×2 · ESLint · المثبّت ProductVersion 0.1.7 · الحمولة PE x64 (0x8664) · كل مفاتيح الجولة مؤكدة داخل asar · الموقع **٦٥٧/٦٥٧** (٢٦ جديداً) · tsc · ESLint
 
 | الأصل | الحجم |
 |---|---|
-| [THIQON-Setup-0.1.18.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.18/THIQON-Setup-0.1.18.exe) | 116 MB |
-| [THIQON-Setup-0.1.18.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.18/THIQON-Setup-0.1.18.exe.blockmap) | 124 KB |
-| [THIQON-0.1.18-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.18/THIQON-0.1.18-Portable.exe) | 103 MB |
-| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.18/latest.yml) | 344 B |
-| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.18/SHA256SUMS.txt) | 183 B |
+| [THIQON-Setup-0.1.7.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/THIQON-Setup-0.1.7.exe) | 116 MB |
+| [THIQON-Setup-0.1.7.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/THIQON-Setup-0.1.7.exe.blockmap) | 124 KB |
+| [THIQON-0.1.7-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/THIQON-0.1.7-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/latest.yml) | 341 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/SHA256SUMS.txt) | 183 B |
 
 **فحوص التحقق (SHA-256):**
 
 ```
-51c1e8b1bf157fdbeff990ba08199987401ab6a8e811e6c7294e7e6f70595e26  THIQON-Setup-0.1.18.exe
-7579015ba9a5ba818824bc70f665ded965d8b00ce7c687e88340c2f8c73617d5  THIQON-0.1.18-Portable.exe
+eab96f0c36e3d884bcef79802713ceb3e0171e1a3df5bfcc9c5299487e73ac47  THIQON-Setup-0.1.7.exe
+8cc85e2766bb0a1f0e350c730246a0ab4230a353d8f5f1531763c7053c2de84a  THIQON-0.1.7-Portable.exe
 ```
 
 > sha512 داخل `latest.yml` مُطابق بالبايت لملف الـSetup نفسه (متحقق بالتنزيل الفعلي بعد النشر — latest.yml مقارن بايت-ببايت بالبناء المحلي). لا هجرة ولا تغيير مخطط — كل التغييرات عرضية والحقول الجديدة اختيارية بالكامل (توافق كامل مع السلات الموقوفة الأقدم).
