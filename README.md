@@ -8,11 +8,42 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.7-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.8-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
-> **حالة التحقق (2026-12-23 — استعادة السُلّم الأصلي):** **v0.1.7 (الجولة ٨٠) هو الإصدار الجاري والأعلى في القناة** — قرار المالك استعادة الترقيم الأصلي ما قبل السحب: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠)** — كل إصدار أُعيد بناؤه من شجرة جولته الأصلية برقمه الصحيح مضمّناً داخل الملف التنفيذي (ProductVersion مُتحقق ×3 بمحلل مستقل · كعب المُزيل داخل المثبّت يحمل رقمه) وبأصوله الخمسة (Setup · Portable · blockmap · latest.yml · SHA256SUMS) وشهادة sha512 داخل latest.yml مطابقة بالبايت، والإصدارات 0.1.16/0.1.17/0.1.18 السابقة سُحبت بأصولها ووسومها. المستودع الرئيسي يحمل 0.1.8 (التطوير الجاري). القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+> **حالة التحقق (2026-12-23 — الجولة ٨٢):** **v0.1.8 (الجولة ٨٢ — الهوية الجديدة + تدقيق رباعي المسارات) هو الإصدار الجاري والأعلى في القناة** — حزمة هوية المالك الجديدة (web-and-windows-icons: ذهب شامبين #E6C26B على أخضر عميق #094A45) مطبَّقة بدقة بايت-ببايت: أيقونة ويندوز الرسمية ICO حرفياً (٧ مقاسات بزوايا شفافة α=0 — متحقق بإطار-بإطار في الملفات التنفيذية الثلاثة) وfavicon المتصفح + الفيكتور الرسمي + طقم PWA. السُلّم المستعاد: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢)** — كل إصدار برقمه الصحيح مضمّناً (ProductVersion مُتحقق ×3) وأصوله الخمسة (Setup · Portable · blockmap · latest.yml · SHA256SUMS) وsha512 داخل latest.yml مطابق بالبايت. القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+
+## THIQON 0.1.8 — الجولة ٨٢ (الهوية الجديدة — توجيه المالك — + تدقيق رباعي المسارات: 1×P1 + 4×P2 + 15×P3)
+
+**المحرك:** توجيه المالك — «الملف المرفقة يحتوي على الهوية الجديدة استخدمها بدقة» + مراجعة كاملة عميقة (الأخطاء · الثغرات · التكرار · التعقيد · نقاط الضعف) بلا أي تغيير لألوان التطبيق أو نمط تصميمه — الاستثناء المأمور الوحيد: أسطح الهوية (الأيقونات) نفسها.
+
+- **(الهوية الجديدة) حزمة المالك مطبَّقة بدقة بايت-ببايت على كل سطح:** العلامة المسطحة الجديدة (ذهب شامبين #E6C26B على أخضر عميق #094A45 بقوس رسمي 22.5%) — **أيقونة ويندوز الرسمية `thiqon-windows-app.ico` حرفياً** = أيقونة الملف التنفيذي/المثبّت/المُزيل (٧ مقاسات 16→256 ARGB بزوايا شفافة حقيقية — لا إعادة تركيب إطلاقاً؛ إعادة التصيير المحسوبة تقاعد لأن فنّ المالك يحمل الشفافية نفسه) · **favicon المتصفح + الفيكتور الرسمي favicon.svg + طقم PWA (192/512/maskable) + site.webmanifest + لون السمة الرسمي #094A45** كلها تُسلَّم كما رُفعت · فنّ المثبّت وبطاقة OG واللوك-أب تحمل البلاطة الرسمية داخل تصميمها المشحون نفسه
+- **(P1) ترحيلة SupportTicket مكتفية:** الجدول لم يكن له CREATE TABLE في سلسلة الترحيلات — أي بيئة عبر migrate deploy كانت تفشل ويعلق كل ما بعدها؛ الآن الترحيلة تحمل الحالة الكاملة (IF NOT EXISTS) وفحص التغطية يثبت اكتمال كل النماذج
+- **(P2×4) pwdVer ذرّي متزايد** على مسارات officials الأربعة (طلبان متزامنان كانا يكتبان القيمة نفسها فتنجو جلسة حساب مُعطَّل) · **الدلو الثامن لسلّم القفل** (إعادة إثبات كلمة المرور الذاتية عبر officials كانت بلا سقف) · **هجرة إعادة التسمية خلف قارن المثيل الواحد + إنقاذ الكتابات اليتيمة** كل إقلاع · **backup:auto مقيّد بعائلتيه** (لا طغيان على لقطات الأمان)
+- **(P3×15) سقف صور المقدمة أثناء التدفق · PDF خارج الطابور بحارسة 120ث وكتابة ذرّية · خصم الصنف بعموده وسطر مصالحته في تفصيل الإيصال · سقف كلمة المرور 10–200 موحّد · releaseNotesEn بنفس معاملة التسجيل · طبقة pg_trgm مُصدَّرة في السلسلة · 385 مرجعاً من السُلّم المحروق نُظّف عبر 53 ملفاً · الكود الميت PERMISSION_GROUPS حُذف**
+- **(التوثيق) تقرير الجولة الكامل:** `docs/engineering/audit-round-82/` في المستودع الرئيسي
+
+**التحقق:** سطح المكتب **٣٢٤٠/٣٢٤٠** (١٣٨ ملفاً — ٢٠ اختبار انحدار جديداً في round82-desktop) · TS×2 · ESLint · المثبّتان ProductVersion 0.1.8 مضمّنان (متحقق بمحلل PE مستقل) · الحمولة PE x64 (0x8664) · الأيقونة المضمّنة متحققة بإطار-بإطار (زوايا α=0 في كل الإطارات السبعة × الملفات الثلاثة) · الموقع **٦٧٠/٦٧٠** (١٣ جديداً في round82-identity-web) · tsc · ESLint
+
+| الأصل | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.8.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/THIQON-Setup-0.1.8.exe) | 115 MB |
+| [THIQON-Setup-0.1.8.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/THIQON-Setup-0.1.8.exe.blockmap) | 124 KB |
+| [THIQON-0.1.8-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/THIQON-0.1.8-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/latest.yml) | 341 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.8/SHA256SUMS.txt) | 181 B |
+
+**فحوص التحقق (SHA-256):**
+
+```
+1d38c20d4bdf6413e1b5b894088ae68a16251cd1942018f8c7f0eedc91b3aff8  THIQON-Setup-0.1.8.exe
+9c3e4b7dfafb2381dd6304dbb76b90df6b089feed58ca8d91bac5bf368b1d404  THIQON-0.1.8-Portable.exe
+```
+
+> sha512 داخل `latest.yml` مُطابق بالبايت لملف الـSetup نفسه، وكل الأصول الخمسة أعيد تنزيلها بعد النشر وقورنت بايت-ببايت بالبناء المحلي (مطابقة كاملة). لا هجرة ولا تغيير مخطط — الترحيلتان الجديدتان جمعيتان idempotent فقط.
+
+---
 
 ## THIQON 0.1.7 — الجولة ٨٠ (تحسينات UI/UX العميقة — توجيه المالك — + ترتيب الرمز العربي «123,344 ج.س»)
 
