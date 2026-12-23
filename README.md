@@ -34,7 +34,7 @@
 | [THIQON-Setup-0.1.7.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/THIQON-Setup-0.1.7.exe.blockmap) | 124 KB |
 | [THIQON-0.1.7-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/THIQON-0.1.7-Portable.exe) | 103 MB |
 | [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/latest.yml) | 341 B |
-| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/SHA256SUMS.txt) | 183 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.7/SHA256SUMS.txt) | 181 B |
 
 **فحوص التحقق (SHA-256):**
 
@@ -70,7 +70,7 @@ eab96f0c36e3d884bcef79802713ceb3e0171e1a3df5bfcc9c5299487e73ac47  THIQON-Setup-0
 | [THIQON-Setup-0.1.6.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.6/THIQON-Setup-0.1.6.exe.blockmap) | 124 KB |
 | [THIQON-0.1.6-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.6/THIQON-0.1.6-Portable.exe) | 103 MB |
 | [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.6/latest.yml) | 341 B |
-| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.6/SHA256SUMS.txt) | 183 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.6/SHA256SUMS.txt) | 181 B |
 
 **فحوص التحقق (SHA-256):**
 
@@ -106,7 +106,7 @@ eab96f0c36e3d884bcef79802713ceb3e0171e1a3df5bfcc9c5299487e73ac47  THIQON-Setup-0
 | [THIQON-Setup-0.1.5.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/THIQON-Setup-0.1.5.exe.blockmap) | 125 KB |
 | [THIQON-0.1.5-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/THIQON-0.1.5-Portable.exe) | 103 MB |
 | [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/latest.yml) | 341 B |
-| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/SHA256SUMS.txt) | 183 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/SHA256SUMS.txt) | 181 B |
 
 **فحوص التحقق (SHA-256):**
 
