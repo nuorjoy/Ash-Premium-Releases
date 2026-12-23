@@ -8,11 +8,11 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.18-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.5-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
-> **حالة التحقق (2026-12-23):** **v0.1.18 هو الإصدار الجاري والأعلى في القناة** — منشور ومتحقق بأصوله الخمسة (Setup · Portable · blockmap · latest.yml · SHA256SUMS) وبترقية الواجهة العميقة (ترتيب الرمز العربي «123,344 ج.س» + فلاتر نقاط البيع + الإعدادات العمودية — كل مفاتيح الجولة مؤكدة داخل asar المشحون). نطاق 0.1.5→0.1.15 أرقامٌ محروقة (سُحبت بقرار المالك)، وكل إصدار فوقها يراه الأسطول المنشور كله تحديثاً طبيعياً بالمقارنة السيمفرية. القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app (`/api/latest` يقدّم 0.1.18 بعد نشر الإنتاج)
+> **حالة التحقق (2026-12-23 — استعادة السُلّم الأصلي):** **v0.1.5 (الجولة ٧٨) هو الإصدار الجاري والأعلى في القناة** — قرار المالك استعادة الترقيم الأصلي ما قبل السحب (الجولات ٧٨/٧٩/٨٠ = 0.1.5/0.1.6/0.1.7)، وكل إصدار أُعيد بناؤه من شجرة جولته الأصلية برقمه الصحيح مضمّناً داخل الملف التنفيذي (ProductVersion/FileVersion 0.1.5 — متحقق بمحلل مستقل) وبأصوله الخمسة (Setup · Portable · blockmap · latest.yml · SHA256SUMS) وشهادة sha512 داخل latest.yml مطابقة بالبايت. القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
 
 ## THIQON 0.1.18 — الجولة ٨٠ (تحسينات UI/UX العميقة — توجيه المالك — + ترتيب الرمز العربي «123,344 ج.س»)
 
@@ -83,7 +83,7 @@
 
 ---
 
-## THIQON 0.1.16 — الجولة ٧٨ (التدقيق الهندسي العميق رباعي المسارات: سلامة البيانات والأمن والمحاسبة الموحدة — ١٦ إصلاحاً مسؤولاً)
+## THIQON 0.1.5 — الجولة ٧٨ (التدقيق الهندسي العميق رباعي المسارات: سلامة البيانات والأمن والمحاسبة الموحدة — ١٦ إصلاحاً مسؤولاً)
 
 **المنهجية:** أربع وكالات تدقيق متوازية (النواة المالية/سلامة البيانات · Electron/IPC/التخزين · الموقع/API/الأمان · الشاشات الـ٢٤ والإعدادات الأحد عشر) — كل ادعاء قديم تحقق في المصدر الحالي قبل تصديقه (٤٢ بنداً بحكمها وأدلتها)، وكل إصلاح بالحد الأدنى المسؤول مع اختبار انحدار يمنع عودته. **صفر تغيير للألوان أو الخطوط أو المسافات أو التخطيط.**
 
@@ -96,23 +96,23 @@
 - **(حد الدفتر) اسم المورد على مستوى الدفتر نفسه** (نفس سابقة العملاء ج٦٤) — الواجهة لم تعد الحارس الوحيد
 - **(POS) استئناف سلة موقوفة يحذّر فوراً** من مخزون متجاوز أو صنف معطل/محذوف (الدفتر يظل الحارس النهائي عند الدفع) · **حذف الدور المخصص بتأكيد موضعي** + **نتيجة حذف الشعار القديم عند الاستبدال تُفصح** · **مؤقّت مراقبة الإقلاع يُلغى مع موت نافذته**
 - **(الموقع — TOCTOU) فحص تعارض البريد/الهاتف في تعديل الترخيص يدخل المعاملة** بأقفال استشارية بترتيب POST الثابت (إغلاق فئة DATA-1 من 0.0.98 على مسار PUT) · **حارس تداخل لنبضة لوحة التحكم** (كل نبضة تُلغي سابقتها والطلب المُلغى لا يرسم) · **فهرس expiresAt لـRevokedSession** (migration آمنة `IF NOT EXISTS`) · **COUNT(DISTINCT) خام** لعدّ العملاء الفريدين
-- **(التوثيق) README الرئيسي يعود صادقاً:** كان على 0.0.97/React 18/Vite 6 — الآن 0.1.16/React 19.3.1/Vite 8.4.2/Node 26.15.1
-- **البناء:** `THIQON-Setup` لـ**x64** (الحمولة PE 0x8664 مُثبت) + blockmap تفاضلي + `latest.yml` مطابق sha512 بالبايت (متحقق بالتنزيل الفعلي بعد النشر) — بُني على لينكس عبر `UninstallerReader` بلا wine (الرقعة المؤقتة الموثقة — أُعيد تطبيقها على electron-builder 26.18.0)
+- **(التوثيق) README الرئيسي يعود صادقاً:** كان على 0.0.97/React 18/Vite 6 — الآن 0.1.5/React 19.3.1/Vite 8.4.2/Node 26.15.1
+- **البناء (إعادة البناء 2026-12-23):** `THIQON-Setup` لـ**x64** (الحمولة PE 0x8664 مُثبت) + blockmap تفاضلي + `latest.yml` مطابق sha512 بالبايت (متحقق بالتنزيل الفعلي بعد النشر) — أُعيد بناؤه على لينكس من شجرة الجولة ٧٨ الأصلية عبر مستخرج WriteUninstaller الأصلي (بلا wine وبلا رقعة node_modules — عبر `ELECTRON_BUILDER_WINE_TOOLSET_DIR`)، وكعب المُزيل داخل المثبّت يحمل ProductVersion 0.1.5
 - الأرقام: سطح المكتب **٣١٠٨/٣١٠٨** (١٠٠٪ — ٤٢ اختبار انحدار جديداً: ٢٧ سطح مكتب + ١٥ موقع) · TypeScript نظيف ×2 · ESLint نظيف · بناء إنتاج 1.04s · الموقع **٦٠١/٦٠١** · tsc · ESLint · next build نظيف — التقرير الكامل: `docs/engineering/audit-round-78/REPORT.md` في المستودع الرئيسي
 
 | الملف | الحجم |
 |---|---|
-| [THIQON-Setup-0.1.16.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.16/THIQON-Setup-0.1.16.exe) | 116 MB |
-| [THIQON-Setup-0.1.16.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.16/THIQON-Setup-0.1.16.exe.blockmap) | 126 KB |
-| [THIQON-0.1.16-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.16/THIQON-0.1.16-Portable.exe) | 103 MB |
-| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.16/latest.yml) | 344 B |
-| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.16/SHA256SUMS.txt) | 359 B |
+| [THIQON-Setup-0.1.5.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/THIQON-Setup-0.1.5.exe) | 116 MB |
+| [THIQON-Setup-0.1.5.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/THIQON-Setup-0.1.5.exe.blockmap) | 125 KB |
+| [THIQON-0.1.5-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/THIQON-0.1.5-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/latest.yml) | 341 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.5/SHA256SUMS.txt) | 183 B |
 
 **فحوص التحقق (SHA-256):**
 
 ```
-7e36c2f7a6f91af4cd2ee7eb08e1c749086d1869ba85b6a578bdd808ca390f75  THIQON-Setup-0.1.16.exe
-e42a5a4696f0e35bda67962e5f160ff32f251769a11e4c529c867e58ff28853e  THIQON-0.1.16-Portable.exe
+c4a457a9d812c87df0d689c43524ee6782ed1be6721ec233217c87ce6a90908e  THIQON-Setup-0.1.5.exe
+be0817013de85a71d0caecce434c2c66461c59ca6c4347175f56661edc11f4f1  THIQON-0.1.5-Portable.exe
 ```
 
 > sha512 داخل `latest.yml` مُطابق بالبايت لملف الـSetup نفسه (متحقق آلياً وقت البناء وبالتنزيل الفعلي بعد النشر).
