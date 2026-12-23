@@ -8,11 +8,37 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.10-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.11-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
-> **حالة التحقق (2026-12-23 — الجولة ٨٧):** **v0.1.10 منشورة فعلاً وأعلى القناة** — الأصول الخمسة مبنية ومنشورة ومتحققة عبر GitHub API (الحمولة PE x64 · ProductVersion 0.1.10 · sha512 داخل latest.yml مطابق بالبايت · أصول كل واحدة بحجمها الصحيح). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧)**. القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+> **حالة التحقق (2026-12-23 — الجولة ٨٨):** **v0.1.11 منشورة فعلاً وأعلى القناة** — الأصول الخمسة مبنية ومنشورة ومتحققة عبر GitHub API (الحمولة PE x64 · ProductVersion 0.1.11 ×2 · sha512 داخل latest.yml مطابق بالبايت · أصول كل واحدة بحجمها الصحيح). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧) · 0.1.11 (ج٨٨)**. القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+
+## THIQON 0.1.11 — الجولة ٨٨ (التدقيق الهندسي الشامل: دقة المال وسلامة الاستيراد والأمان) — منشورة
+
+**الطابع:** مراجعة هندسية شاملة (Senior Architect + Principal Engineer + Security + Performance + QA) عبر أربعة وكلاء متوازين، ثم إصلاح المؤكد بأقل تعديل صحيح مع اختبار انحدار لكل إصلاح — **القاعدة الحاكمة: صفر مساس بالهوية البصرية، كل إصلاح سلوكي بحت.**
+
+- **(مال) خصم البند السالب يُرفض عند المدخل** في البيع والعرض — كان يعبر حلقة الدمج فيتضخم الوعاء الخاضع للضريبة فوق الإجمالي (انتهاك ثابت «total ≤ subtotal+tax»).
+- **(مال) توزيع الاسترداد على سكك الدفع** عبر محرك largest-remainder الموحّد — عقد «المجموع = الاسترداد حتمياً» بنيوياً في كل المقادير.
+- **(مال) صافي الآجل في ملخص الوردية:** مرتجع فاتورة آجلة داخل الوردية نفسها يُخصم من مؤشر الآجل — الشاشة الحية والإغلاق بمعادلة واحدة (المعروض = المسجل).
+- **(مال) المرتجع الكامل بالكميات الكسرية = إجمالي الفاتورة حرفياً** — كشف حتمي (قاعدة مقارنة موحدة) + مصالحة انحراف التقريب ±1 وحدة صغرى؛ بالكميات الصحيحة السلوك بايت-بايت كما كان.
+- **(سلامة بيانات) سقوف النسخ والاستعادة موحّدة مع سقف الحفظ (200MB):** دفتر 100–200MB لم يعد محبوساً خارج الاستعادة نهائياً (كانت لقطة ما قبل الاستعادة تفشل فتُجهض الاستعادة كلياً).
+- **(سلامة بيانات) فحص حقلي للبنود في الطبقتين:** بوابة الدفتر والاستيراد يفحصان بنود المبيعات والمشتريات (المشتريات كانت بلا أي فحص في أي طبقة) والدفعات والمصروفات والحركات والنشاط — رفض الملف كاملاً قبل أي تغيير حالة.
+- **(أمن) قناة صور الإعلانات عبر MAIN وإغلاق img-src في CSP:** الصورة تُجلب في العملية الأساسية بمطابقة حرفية مع الرصيد الموقّع (20ث/8MB/فحص MIME) وتصل data URL — قناة التسريب الوحيدة المتبقية لعارض مخترق أُغلقت (بث الدفتر كمعلمات URL لصور إلى أي خادم).
+- **(واجهات وظيفية):** بحث رقم الإيصال بالأرقام العربية (١٢٣) في المبيعات/المرتجعات/المشتريات · حارس تكرار Enter في مسرح تأكيد الدفع (لا إغراق طابور الطابعة) · مهلة 30 ثانية لغطاء الحفظ المعلّق · تشخيص المنتج المفقود قبل رسالة تعديل السعر · عميل سلة موقوفة محذوف يُسقط عند الاستئناف · مؤقت نجاح الدفع بمرجع مستقر.
+- **(الموقع):** رابط التنزيل المخصص من اللوحة لا يُداس عند ترقية الإصدار · وزن إعلان غير صالح يُرفض بـ400 · كوكي لوحة الإدارة ببادئة `__Host-`.
+
+**البوابات:** سطح المكتب — 143/143 ملفاً أخضر (دفعات كاملة على بيئة البناء) + جناح round88 جديد 38 اختباراً سلوكياً وعقدياً · الموقع **713/713** · TS ×3 · ESLint ×2 · بناءان إنتاجيان نظيفان · صفر ملفات CSS/tokens/فئات (git diff مفحوص). التقرير الكامل: `docs/engineering/audit-round-88/` على المستودع الرئيسي.
+
+| الأصل | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.11.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/THIQON-Setup-0.1.11.exe) | 114 MB |
+| [THIQON-Setup-0.1.11.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/THIQON-Setup-0.1.11.exe.blockmap) | 123 KB |
+| [THIQON-0.1.11-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/THIQON-0.1.11-Portable.exe) | 102 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.11/SHA256SUMS.txt) | 183 B |
+
+---
 
 ## THIQON 0.1.10 — الجولة ٨٧ (إصلاح شريحة الموقوفة + إعادة تصميم واجهات الفواتير + اتجاه رمز العملة بالترتيب العربي) — منشورة
 
