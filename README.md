@@ -8,11 +8,33 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.11-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.12-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
-> **حالة التحقق (2026-12-23 — الجولة ٨٨):** **v0.1.11 منشورة فعلاً وأعلى القناة** — الأصول الخمسة مبنية ومنشورة ومتحققة عبر GitHub API (الحمولة PE x64 · ProductVersion 0.1.11 ×2 · sha512 داخل latest.yml مطابق بالبايت · أصول كل واحدة بحجمها الصحيح). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧) · 0.1.11 (ج٨٨)**. القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+> **حالة التحقق (2026-12-24 — الجولة ٨٩):** **v0.1.12 منشورة فعلاً وأعلى القناة** — الأصول الخمسة مبنية ومنشورة ومتحققة عبر GitHub API (الحمولة PE x64 · ProductVersion 0.1.12 ×2 · sha512 داخل latest.yml مطابق بالبايت · أصول كل واحدة بحجمها الصحيح · تنزيل Range 206). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧) · 0.1.11 (ج٨٨) · 0.1.12 (ج٨٩)**. القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+
+## THIQON 0.1.12 — الجولة ٨٩ (توجيهات المالك الأربعة: بادئة THQ + صفحات اللوحة الثلاث + حوار التواصل + حذف أيقونة العلامة) — منشورة
+
+**المحرك:** توجيهات المالك الأربعة الصريحة، كل توجيه بجُرْح تعديل أدنى واختبار انحدار يمنع عودته — **القاعدة الحاكمة: صفر مساس بالهوية البصرية** (git diff مفحوص: صفر ملفات CSS/tokens/فئات).
+
+- **(توجيه ١) بادئة أكواد التفعيل THQ:** الإصدار كان ما يزال يبدأ بـASH (عصر ما قبل إعادة التسمية) — الأكواد الجديدة الآن **THQ-XXXXX-XXXXX-XXXXX-XXXXX** لهوية ثِيكُون بكل المواضع. **التوافق حرفياً:** كل كود صادر سابقاً يظل قابلاً للتفعيل على كل الأجهزة المنشورة، وقناة الدعم/البحث بالكود المقنّع تقبل البادئتين معاً (الأسطول المنشور يرسل ASH-… كما كان).
+- **(توجيه ٢) صفحات لوحة التحكم الثلاث المتكاملة:** **التحليلات** (اتجاهات التفعيل/التحقق 30 يوماً بمقارنة محسوبة + توزيعات الخطط/الأجهزة/أنواع الأحداث + أكثر التراخيص تفعيلاً) · **التشخيص والمشاكل** (فشل التفعيل/الرفض 24س/7/30ي + اتجاه 14 يوماً + الإشارات الأمنية + الأجهزة المحجوبة + التراخيص المنتهية + أحدث الأحداث الفاشلة) · **حالة النظام** (قياس قاعدة بيانات فعلي + علم الأسرار + الخدمات السبع + كشف انحراف إصدارين + تشخيص الوكيل + أحجام البيانات) — فوق ثلاثة مسارات API محروسة بنفس حرّاس الجيل الأول.
+- **(توجيه ٣) حوار التواصل مع الإدارة:** بريد التواصل **يبدأ فارغاً** (التاجر يكتب بريد رده بنفسه — لم يعد يُملأ من بريد الترخيص) و**البريد ورقم الهاتف كلاهما إجباري** بتحقق مزدوج: الواجهة والعملية الأساسية (حد الثقة يرفض قبل مغادرة الجهاز).
+- **(توجيه ٤) حذف أيقونة العلامة كلياً دون أي أثر:** من لوحة التحكم (القسم + الحقل + التوقيع + المعاينات) ومن تطبيق سطح المكتب (المنظومة كلها: القائمة الموقّعة، الكاش، التطبيق الحي، الحزمة، المولّد) — **انسحاب رخو متوافق:** كل جهاز منشور يحتفظ بأيقونته الحالية، و0.1.12+ يحمل الأصل الرسمي الواحد فقط.
+- **(وصول التحديثات) القناة تقدّم 0.1.12:** الأصول الخمسة منشورة أدناه — `/api/latest` يقدّم 0.1.12 و`/api/download` يحيل للأصل الموقّع بعد نشر الموقع.
+
+**البوابات:** الموقع **714/714** (+جناح round89-web جديد 8 اختبارات) · سطح المكتب **131/131 ملفاً** كاملة بدفعات (+round89-desktop جديد 6 اختبارات) · TS ×3 · ESLint ×2 · بناءان إنتاجيان نظيفان · latest.yml sha512 مطابقة · الحمولة PE 0x8664 · ProductVersion 0.1.12 ×2 · fuses hardened. التقرير الكامل: `docs/engineering/audit-round-89/` على المستودع الرئيسي.
+
+| الأصل | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.12.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/THIQON-Setup-0.1.12.exe) | 114 MB |
+| [THIQON-Setup-0.1.12.exe.blockmap](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/THIQON-Setup-0.1.12.exe.blockmap) | 123 KB |
+| [THIQON-0.1.12-Portable.exe](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/THIQON-0.1.12-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/Ash-Premium-Releases/releases/download/v0.1.12/SHA256SUMS.txt) | 183 B |
+
+---
 
 ## THIQON 0.1.11 — الجولة ٨٨ (التدقيق الهندسي الشامل: دقة المال وسلامة الاستيراد والأمان) — منشورة
 
