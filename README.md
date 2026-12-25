@@ -8,7 +8,7 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.17-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.18-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
@@ -16,7 +16,25 @@
 
 > **إعادة استخدام الرقم (2026-12-24 — قرار المالك):** بعد سحب الجولة ٩٠، نُشرت الجولة ٩١ (إغلاق ثغرة إعادة الساعة — TrustedClock) باسم **v0.1.14** ثم **أُعيد ترقيمها إلى v0.1.13 بأمر المالك** قبل تثبيت أي جهاز لها (صفر تثبيت 0.1.14 قط — الأسطول ≤0.1.12) — فالرقم v0.1.13 اليوم يحمل الجولة ٩١ كاملة بأصولها الخمسة.
 
-> **حالة التحقق (2026-12-25 — الجولة ٩٥ · إطلاقة أصول 0.1.17):** **v0.1.17 هي أعلى القناة وأعلى سُلّم الأصول المنشورة** — الأصول الخمسة مبنية ومنشورة ومتحققة (5/5 حالة uploaded عبر GitHub API · sha256/SHA256SUMS ✓ · sha512/latest.yml ✓ · الحمولة PE 0x8664 · ProductVersion 0.1.17 في كل السطوح · app-update.yml يحمل المستودع القانوني thiqon-Releases · fuses محصّنة · integrity.json == app.asar). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧) · 0.1.11 (ج٨٨) · 0.1.12 (ج٨٩) · 0.1.13 (ج٩١) · 0.1.14 (ج٩٢) · 0.1.15 (ج٩٣) · 0.1.16 (ج٩٤) · 0.1.17 (ج٩٥)** (عقيدة الإصدارين مُنفَّذة: القناة تترقى الآن إلى 0.1.17 بعد وجود أصول فعلية منشورة — لا رابط 404 للأسطيل أبداً). القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+> **حالة التحقق (2026-12-25 — الجولة ٩٦ · إطلاقة أصول 0.1.18):** **v0.1.18 هي أعلى القناة وأعلى سُلّم الأصول المنشورة** — الأصول الخمسة مبنية ومنشورة ومتحققة (5/5 حالة uploaded عبر GitHub API · sha256/SHA256SUMS ✓ · sha512/latest.yml ✓ مطابقة بالبايت · الحمولة PE 0x8664 ×2 · ProductVersion 0.1.18 في كل السطوح · app-update.yml يحمل المستودع القانوني thiqon-Releases · fuses محصّنة · integrity.json == sha256(app.asar) · مقارنة بايت-ببايت لأطراف الأصل الحية مجهولة الهوية). **الجولة ٩٦ تفتح المستودع للعامة** (إصلاح جذر «تعذّر الوصول إلى مستودع التحديثات»: المستودع كان خاصاً فقرأ محرّك التحديث بلا توكن 404 على كل جهاز) **وتُفرغ أرشيفات Source code لكل الوسوم الـ117** (شجرة فارغة لكل وسم — صفحة الإصدارات تحمل أصول التوزيع فقط) **وتضيف بوابة قناة حيّة** `check-update-channel.mjs` تحاكي المحدّث حرفياً قبل كل إطلاقة (atom 200 · latest.yml 200 · Range 206 · blockmap 200 — كله بلا مصادقة). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧) · 0.1.11 (ج٨٨) · 0.1.12 (ج٨٩) · 0.1.13 (ج٩١) · 0.1.14 (ج٩٢) · 0.1.15 (ج٩٣) · 0.1.16 (ج٩٤) · 0.1.17 (ج٩٥) · 0.1.18 (ج٩٦)** (عقيدة الإصدارين مُنفَّذة: القناة تترقى إلى 0.1.18 بعد وجود أصول فعلية منشورة — لا رابط 404 للأسطيل أبداً). القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+
+## THIQON 0.1.18 — الجولة ٩٦ (بطاقة نهاية الدوام المستقلة + بطل لوحة التحكم Premium + إصلاح جذر قناة التحديث) — منشورة · **أعلى القناة الحالية**
+
+**المحرك:** توجيهات المالك الصريحة الثلاثة: ① «افصل رسالة نهاية الدوام واجعلها تظهر بعد إغلاق الوردية وليس مدمجة في الوردية، بطريقة مميزة مع أنميشن لطيف ومحفز وتبدو Premium» — الرسالة غادرت تقرير الوردية إلى **مرحلة كاملة الشاشة** (`ShiftEndCelebration`): وسام ذهبي بحلقة نابضة وعلامة صح تُرسم + ارتقاء متدرج + **عدّ تصاعدي** لأرقام الوردية + جزيئات عائمة **حتمية من رقم الوردية** + أزرار طباعة Z/عرض التقرير/«تم — إلى الراحة» — ولا تركّب إلا بعد نجاح الإغلاق **وتوثيق الحفظ الدائم** (عقيدة ج٦٥ حرفياً) · ② لوحة التحكم Premium للكاشير ومدير المبيعات ومشرف المخزون: **بطل شخصي** (تحية بوقت اليوم + شارة الدور + ساعة حية معزولة + سطر تحفيز اليوم الحتمي بمفتاح اليوم) + **صف نبض اليوم** (مبيعاتي اليوم · متوسط الإيصال · أفضل بائع اليوم بتتويج «أنت نجم اليوم» · الوردية الحية) — كل بطاقة تتبع صلاحية الشاشة الأم من نفس مذكر stats · ③ إصلاح جذر «تعذّر الوصول إلى مستودع التحديثات»: **المستودع كان خاصاً** فقرأ المحدّث بلا توكن 404 على كل جهاز — فُتح للعامة بعد تدقيق كامل للشجرة (116 وسماً + السجل: صفر شيفرة مصدر/أسرار)، أُفرغت أرشيفات Source code للوسوم كلها، و**بوابة قناة حيّة** تحاكي المحدّث حرفياً قبل كل إطلاقة كي لا يتكرر العطل أبداً.
+
+**البوابات:** سطح المكتب **3443/3443** (149 ملفاً — منها 23 اختبار جولة جديد) · TypeScript 7.1.2-native ×2 · ESLint ×2 · بناء إنتاجي نظيف · الموقع **714/714** · `next build` نظيف · صفر CSS/tokens (تجميد بصري — كل الجديد بلغة الهوية نفسها). **إصدار المصدر:** [nuorjoy/thiqon — release v0.1.18](https://github.com/nuorjoy/thiqon/releases/tag/v0.1.18) · التقرير الهندسي: `docs/engineering/audit-round-96/`
+
+| الأصل | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.18.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.18/THIQON-Setup-0.1.18.exe) | 115 MB |
+| [THIQON-Setup-0.1.18.exe.blockmap](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.18/THIQON-Setup-0.1.18.exe.blockmap) | 124 KB |
+| [THIQON-0.1.18-Portable.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.18/THIQON-0.1.18-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.18/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.18/SHA256SUMS.txt) | 183 B |
+
+**بيئة البناء (إفصاح صادق):** مبنية من `main` على الالتزام `d9e0558` · Node 26.15.1 (عقد engines) · electron-builder 26.18.0 · NSIS 3.0.4.1 عبر makensis الأصلي · خطوة قراءة الـuninstaller عبر **UninstallerReader الرسمي** (نفس مسار macOS-Catalina داخل electron-builder) لأن بيئة البناء تحظر تنفيذ PE عبر wine (ntdll c0000135) — مطابقة للطريقة الموثقة في إطلاقات 0.1.9–0.1.17 · fuses محصّنة · integrity.json == sha256(app.asar) · لا توقيع Authenticode (الشهادة غير مكونة في كل إطلاقات المشروع حتى الآن).
+
+---
 
 ## THIQON 0.1.17 — الجولة ٩٥ (استقرار دورة الإقلاع: منسّق قرار المقدمة + مضيف جذري واحد + تجميد نبضات المؤقتات + خلفية مرحلة المزايا) — منشورة · **أعلى القناة الحالية**
 
