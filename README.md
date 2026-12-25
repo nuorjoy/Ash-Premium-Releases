@@ -8,7 +8,7 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.13-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.16-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
@@ -16,7 +16,63 @@
 
 > **إعادة استخدام الرقم (2026-12-24 — قرار المالك):** بعد سحب الجولة ٩٠، نُشرت الجولة ٩١ (إغلاق ثغرة إعادة الساعة — TrustedClock) باسم **v0.1.14** ثم **أُعيد ترقيمها إلى v0.1.13 بأمر المالك** قبل تثبيت أي جهاز لها (صفر تثبيت 0.1.14 قط — الأسطول ≤0.1.12) — فالرقم v0.1.13 اليوم يحمل الجولة ٩١ كاملة بأصولها الخمسة.
 
-> **حالة التحقق (2026-12-24 — الجولة ٩١):** **v0.1.13 (المُعاد ترقيمها من v0.1.14 بأمر المالك) منشورة فعلاً وأعلى القناة** — الأصول الخمسة مبنية ومنشورة ومتحققة (تنزيل كامل مطابق بالبايت: sha256 للـSetup المنزّل = المحلي · sha512 داخل latest.yml مطابقة بالبايت · الحمولة PE x64 0x8664 · ProductVersion 0.1.13 ×2 · فيوزات مطابقة لـ0.1.12 حرفياً · سلامة asar مفعلة · تنزيل Range 206). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧) · 0.1.11 (ج٨٨) · 0.1.12 (ج٨٩) · 0.1.13 (ج٩١)**. القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+> **حالة التحقق (2026-12-25 — الجولة ٩٥):** **v0.1.16 هي أعلى القناة وأعلى سُلّم الأصول المنشورة** — الأصول الخمسة مبنية ومنشورة ومتحققة (5/5 حالة uploaded · تنزيل Range فعلي 206 موثّق في سجل الجولة ٩٤ ومراجعة سلامة بعد نشر 0.1.17 عبر مسار الأصل الموقّع). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧) · 0.1.11 (ج٨٨) · 0.1.12 (ج٨٩) · 0.1.13 (ج٩١) · 0.1.14 (ج٩٢) · 0.1.15 (ج٩٣) · 0.1.16 (ج٩٤)** · **0.1.17 (ج٩٥) مصدرها مُنشر على المستودع الرئيسي وأصولها ويندوز تُبنى من بيئة البناء الإنتاجية ثم تترقى القناة** (عقيدة الإصدارين: لا يترقى رابط القناة إلا بأصول فعلية منشورة — لا رابط 404 للأسطيل أبداً). القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+
+## THIQON 0.1.17 — الجولة ٩٥ (استقرار دورة الإقلاع: منسّق قرار المقدمة + مضيف جذري واحد + تجميد نبضات المؤقتات + خلفية مرحلة المزايا) — المصدر مُنشر · أصول ويندوز تتبع من بيئة البناء الإنتاجية
+
+**المحرك:** توجيه المالك الصريح — علة الوميض المُبلَّغ عنها («ظهور لوحة التفعيل/التسجيل قبل المقدمة ثم اختفاؤها خلفها») أُثبتت من قراءة التدفق الكامل قبل أي تعديل، ثم أُغلقت من الجذر: **منسّق قرار نقية بميزانية مقيسة** (`src/lib/intro-boot.ts`: ٢ ثانية = ٦٦× أسوأ حمل قانوني مقيس) — لا وعد IPC ميت يعلّق الإقلاع · **بوابة `resolving` صريحة**: لا شاشة حقيقية تركّب قبل حسم قرار المقدمة (بوابة الترخيص وتحميل البيانات يواصلان العمل تحتها) · **مضيف جذري واحد**: الغطاء كان مركّباً في خمسة مواضع فكان أي انتقال طور يعيد تشغيله من الصفر — الآن موقع واحد ثابت · **تجميد النبضة المسلّحة**: تحديث التوقيتات الموقّع لم يعد يعيد تشغيل المرحلة الجارية، والشريط والمؤقت من نفس المصدر · **onDone مستقر**: لا إعادة تسليح للإغلاق التلقائي · **خلفية مرحلة المزايا** بتوجيه المالك (feature-stage.jpg — بايتات المالك الأصلية 3840×2160) فوقها طبقتا القراءة بقيم مرحلة البطل الحرفية — **نفس التصميم · هندسة أفضل · صفر وميض**.
+
+**البوابات:** سطح المكتب **3420/3420** (148 ملفاً — منها 25 اختبار جولة جديد بينها مصفوفة سلوكية كاملة بمؤقتات زائفة) · TypeScript 7.1.2-native ×2 · ESLint ×2 · بناء إنتاجي نظيف · الموقع **714/714** · `next build` نظيف · صفر CSS/tokens (تجميد بصري بالبايت). **إصدار المصدر:** [nuorjoy/thiqon — release v0.1.17](https://github.com/nuorjoy/thiqon/releases/tag/v0.1.17) · التقرير الهندسي: `docs/engineering/audit-round-95/` · **القناة تُقدّم 0.1.16 حتى نشر أصول 0.1.17**.
+
+---
+
+## THIQON 0.1.16 — الجولة ٩٤ (استعادة اتجاه رمز العملة إلى شكل 0.1.13 + إصلاح انحراف دبابيس الإصدار) — منشورة · **أعلى القناة الحالية**
+
+**المحرك:** توجيه المالك الحرفي («مثل ما كان في النسخة رقم 0.1.13 بطريقة دقيقة جداً — رمز العملة يسار العدد»): داخل العزل RTL يُرتّب المبلغ بترتيب القراءة العربية «رقم ثم رمز» في كل السطوح (بطاقات المؤشرات والحوارات والتوستات والفواتير والتقارير والطباعة) ولا يمكن لسياق خارجي أن يقلبه — الرموز اللاتينية بايت-ببايت وتصديرات CSV والطباعة الرقمية لم تُمس · إصلاح انحراف دبابيس الإصدار: الشجرة المسلَّمة تثبّت الإصدار المسلَّم (اختبارات مزامنة كانت قد تُركت على 0.1.14 في طقس 0.1.15).
+
+**البوابات:** سطح المكتب **3397** · الموقع **714** · TS×2 · ESLint×2 · صفر CSS/tokens.
+
+| الأصل | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.16.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.16/THIQON-Setup-0.1.16.exe) | 114 MB |
+| [THIQON-Setup-0.1.16.exe.blockmap](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.16/THIQON-Setup-0.1.16.exe.blockmap) | 123 KB |
+| [THIQON-0.1.16-Portable.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.16/THIQON-0.1.16-Portable.exe) | 102 MB |
+| [latest.yml](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.16/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.16/SHA256SUMS.txt) | 183 B |
+
+---
+
+## THIQON 0.1.15 — الجولة ٩٣ (احتواء المليارات في الرسوم + تنظيف الفاتورة + الدفع الآجل + رمز العملة) — منشورة
+
+**المحرك:** تقرير المالك («المؤشرات تخرج عن الإطار عند مئات الملايين») — قياس فعلي للبكسلات: تلميحات LineChart/AreaChart تُقصّ بنصف-عرض مقيس قبل الطلاء · أعمدة BarChart تبقى داخل الإطار المرئي · مركز الدونات مقيّد بثقب الحلقة بتحجيم متدرّج · خلايا أسطورة الدونات نفس العقيدة · تذييلات الرسوم تلف دفاعياً — بالإضافة إلى تنظيف واجهة الفاتورة وصفحة الدفع الآجل وترتيب رمز العملة.
+
+**البوابات:** سطح المكتب · الموقع 714 · TS×2 · ESLint×2 · صفر CSS/tokens.
+
+| الأصل | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.15.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.15/THIQON-Setup-0.1.15.exe) | 114 MB |
+| [THIQON-Setup-0.1.15.exe.blockmap](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.15/THIQON-Setup-0.1.15.exe.blockmap) | 123 KB |
+| [THIQON-0.1.15-Portable.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.15/THIQON-0.1.15-Portable.exe) | 102 MB |
+| [latest.yml](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.15/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.15/SHA256SUMS.txt) | 183 B |
+
+---
+
+## THIQON 0.1.14 — الجولة ٩٢ (فقد حارس الساعة fail-closed (F-92) + ترقية بيئة الإنتاج الصارمة) — منشورة
+
+**المحرك:** فرضية المالك الدقيقة — فقد `clock-guard.dat` على متجر حديث لم يعد ترحيلاً صامتاً لحالة قديمة: حارس مفقود/تلف على متجر 0.1.13+ يُجبر التحقق الخادمي، وبلا اتصال قفل 'clock' الصادق بلا محو ملفات — مع ترقية سلسلة الأدوات الإنتاجية (TypeScript 7.1.2-native · Vite 8 · React 19.3 · Electron 45.8 · Node ≥26.15.1).
+
+**البوابات:** سطح المكتب 3395 · الموقع 714 · TS×2 · ESLint×2 · صفر CSS/tokens.
+
+| الأصل | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.14.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.14/THIQON-Setup-0.1.14.exe) | 114 MB |
+| [THIQON-Setup-0.1.14.exe.blockmap](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.14/THIQON-Setup-0.1.14.exe.blockmap) | 123 KB |
+| [THIQON-0.1.14-Portable.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.14/THIQON-0.1.14-Portable.exe) | 102 MB |
+| [latest.yml](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.14/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.14/SHA256SUMS.txt) | 183 B |
+
+---
 
 ## THIQON 0.1.13 — الجولة ٩١ (إغلاق ثغرة إعادة الساعة — TrustedClock) — منشورة
 
