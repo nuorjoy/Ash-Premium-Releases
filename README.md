@@ -8,7 +8,7 @@
 
 **THIQON** — Closed-source Arabic-first business suite (POS · Inventory · Purchasing · Reports · Converter) for Windows — built with Electron + React + TypeScript
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.16-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
+![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-blue) ![license](https://img.shields.io/badge/license-Closed%20Source%20EULA-red) ![version](https://img.shields.io/badge/version-0.1.17-emerald) ![offline](https://img.shields.io/badge/offline-100%25%20local-brightgreen)
 
 </div>
 
@@ -16,13 +16,23 @@
 
 > **إعادة استخدام الرقم (2026-12-24 — قرار المالك):** بعد سحب الجولة ٩٠، نُشرت الجولة ٩١ (إغلاق ثغرة إعادة الساعة — TrustedClock) باسم **v0.1.14** ثم **أُعيد ترقيمها إلى v0.1.13 بأمر المالك** قبل تثبيت أي جهاز لها (صفر تثبيت 0.1.14 قط — الأسطول ≤0.1.12) — فالرقم v0.1.13 اليوم يحمل الجولة ٩١ كاملة بأصولها الخمسة.
 
-> **حالة التحقق (2026-12-25 — الجولة ٩٥):** **v0.1.16 هي أعلى القناة وأعلى سُلّم الأصول المنشورة** — الأصول الخمسة مبنية ومنشورة ومتحققة (5/5 حالة uploaded · تنزيل Range فعلي 206 موثّق في سجل الجولة ٩٤ ومراجعة سلامة بعد نشر 0.1.17 عبر مسار الأصل الموقّع). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧) · 0.1.11 (ج٨٨) · 0.1.12 (ج٨٩) · 0.1.13 (ج٩١) · 0.1.14 (ج٩٢) · 0.1.15 (ج٩٣) · 0.1.16 (ج٩٤)** · **0.1.17 (ج٩٥) مصدرها مُنشر على المستودع الرئيسي وأصولها ويندوز تُبنى من بيئة البناء الإنتاجية ثم تترقى القناة** (عقيدة الإصدارين: لا يترقى رابط القناة إلا بأصول فعلية منشورة — لا رابط 404 للأسطيل أبداً). القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
+> **حالة التحقق (2026-12-25 — الجولة ٩٥ · إطلاقة أصول 0.1.17):** **v0.1.17 هي أعلى القناة وأعلى سُلّم الأصول المنشورة** — الأصول الخمسة مبنية ومنشورة ومتحققة (5/5 حالة uploaded عبر GitHub API · sha256/SHA256SUMS ✓ · sha512/latest.yml ✓ · الحمولة PE 0x8664 · ProductVersion 0.1.17 في كل السطوح · app-update.yml يحمل المستودع القانوني thiqon-Releases · fuses محصّنة · integrity.json == app.asar). السُلّم الكامل: **0.1.5 (ج٧٨) · 0.1.6 (ج٧٩) · 0.1.7 (ج٨٠) · 0.1.8 (ج٨٢) · 0.1.9 (ج٨٤) · 0.1.10 (ج٨٧) · 0.1.11 (ج٨٨) · 0.1.12 (ج٨٩) · 0.1.13 (ج٩١) · 0.1.14 (ج٩٢) · 0.1.15 (ج٩٣) · 0.1.16 (ج٩٤) · 0.1.17 (ج٩٥)** (عقيدة الإصدارين مُنفَّذة: القناة تترقى الآن إلى 0.1.17 بعد وجود أصول فعلية منشورة — لا رابط 404 للأسطيل أبداً). القناة الحية: **https://thiqon.com** (الدومين الرئيسي المعتمد — مفعّل على Vercel) · https://ashpremium.vercel.app
 
-## THIQON 0.1.17 — الجولة ٩٥ (استقرار دورة الإقلاع: منسّق قرار المقدمة + مضيف جذري واحد + تجميد نبضات المؤقتات + خلفية مرحلة المزايا) — المصدر مُنشر · أصول ويندوز تتبع من بيئة البناء الإنتاجية
+## THIQON 0.1.17 — الجولة ٩٥ (استقرار دورة الإقلاع: منسّق قرار المقدمة + مضيف جذري واحد + تجميد نبضات المؤقتات + خلفية مرحلة المزايا) — منشورة · **أعلى القناة الحالية**
 
 **المحرك:** توجيه المالك الصريح — علة الوميض المُبلَّغ عنها («ظهور لوحة التفعيل/التسجيل قبل المقدمة ثم اختفاؤها خلفها») أُثبتت من قراءة التدفق الكامل قبل أي تعديل، ثم أُغلقت من الجذر: **منسّق قرار نقية بميزانية مقيسة** (`src/lib/intro-boot.ts`: ٢ ثانية = ٦٦× أسوأ حمل قانوني مقيس) — لا وعد IPC ميت يعلّق الإقلاع · **بوابة `resolving` صريحة**: لا شاشة حقيقية تركّب قبل حسم قرار المقدمة (بوابة الترخيص وتحميل البيانات يواصلان العمل تحتها) · **مضيف جذري واحد**: الغطاء كان مركّباً في خمسة مواضع فكان أي انتقال طور يعيد تشغيله من الصفر — الآن موقع واحد ثابت · **تجميد النبضة المسلّحة**: تحديث التوقيتات الموقّع لم يعد يعيد تشغيل المرحلة الجارية، والشريط والمؤقت من نفس المصدر · **onDone مستقر**: لا إعادة تسليح للإغلاق التلقائي · **خلفية مرحلة المزايا** بتوجيه المالك (feature-stage.jpg — بايتات المالك الأصلية 3840×2160) فوقها طبقتا القراءة بقيم مرحلة البطل الحرفية — **نفس التصميم · هندسة أفضل · صفر وميض**.
 
-**البوابات:** سطح المكتب **3420/3420** (148 ملفاً — منها 25 اختبار جولة جديد بينها مصفوفة سلوكية كاملة بمؤقتات زائفة) · TypeScript 7.1.2-native ×2 · ESLint ×2 · بناء إنتاجي نظيف · الموقع **714/714** · `next build` نظيف · صفر CSS/tokens (تجميد بصري بالبايت). **إصدار المصدر:** [nuorjoy/thiqon — release v0.1.17](https://github.com/nuorjoy/thiqon/releases/tag/v0.1.17) · التقرير الهندسي: `docs/engineering/audit-round-95/` · **القناة تُقدّم 0.1.16 حتى نشر أصول 0.1.17**.
+**البوابات:** سطح المكتب **3420/3420** (148 ملفاً — منها 25 اختبار جولة جديد بينها مصفوفة سلوكية كاملة بمؤقتات زائفة) · TypeScript 7.1.2-native ×2 · ESLint ×2 · بناء إنتاجي نظيف · الموقع **714/714** · `next build` نظيف · صفر CSS/tokens (تجميد بصري بالبايت). **إصدار المصدر:** [nuorjoy/thiqon — release v0.1.17](https://github.com/nuorjoy/thiqon/releases/tag/v0.1.17) · التقرير الهندسي: `docs/engineering/audit-round-95/` 
+
+| الأصل | الحجم |
+|---|---|
+| [THIQON-Setup-0.1.17.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.17/THIQON-Setup-0.1.17.exe) | 115 MB |
+| [THIQON-Setup-0.1.17.exe.blockmap](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.17/THIQON-Setup-0.1.17.exe.blockmap) | 123 KB |
+| [THIQON-0.1.17-Portable.exe](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.17/THIQON-0.1.17-Portable.exe) | 103 MB |
+| [latest.yml](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.17/latest.yml) | 344 B |
+| [SHA256SUMS.txt](https://github.com/nuorjoy/thiqon-Releases/releases/download/v0.1.17/SHA256SUMS.txt) | 183 B |
+
+**بيئة البناء (إفصاح صادق):** مبنية من `main` على الالتزام `c06a5ee` (الشجرة المسلَّمة 0.1.17 + إغلاق ج٩٥ §7-٢: `build.publish.repo` = المستودع القانوني `thiqon-Releases` مُخبز في app-update.yml مع تحديث الدبوسين معاً) · Node 26.15.1 (عقد engines) · electron-builder 26.18.0 · wine toolset 11.0 المُثبَّت ببصمة sha256 المعتمدة. **خطوة uninstaller عبر UninstallerReader الرسمي** (نفس مسار macOS-Catalina الموثق داخل electron-builder نفسه) لأن بيئة البناء هذه تحظر تنفيذ عمليات 32-بت (int80 → SIGSYS) — أما بقية خطوات البناء كلها فأصلية: NSIS عبر makensis الأصلي · resedit للنسخة والأيقونة · fuses · integrity.json · blockmap — ومطابقة البنية بالبايت أعلاه هي نفسها درجة إثبات الجولات ٩١–٩٤ (لا إقلاع حي على ويندوز حقيقي ولا توقيع Authenticode — كما في كل إطلاقة سابقة؛ الشهادة غير مكونة).
 
 ---
 
